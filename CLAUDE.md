@@ -5,7 +5,7 @@ Landing page que apresenta o trabalho do **Murillo** (com dois L) como **seguran
 **Situação (2026-12-11):** o site está pronto em `site/`, já com os 6 famosos e 3 vídeos, e o conteúdo está todo confirmado. Fica em três lugares:
 - **endereço oficial:** `https://murillo-seguranca.oseuprofissional.com.br/`, na Hostinger, publicado automaticamente a cada envio para a `main` (ver "Hostinger");
 - no GitHub Pages, em `https://rafadev01.github.io/seguranca-murillo/`, também a cada envio, como cópia;
-- numa prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`).
+- numa prévia privada no claude.ai ("Segurança Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`).
 
 ## Conteúdo (fonte: `assets/curriculo.txt`)
 
@@ -130,9 +130,10 @@ O site fica no servidor do usuário na Hostinger, com publicação automática p
 - **Trava:** o workflow falha de propósito se o canonical do `site/index.html` apontar para `github.io`.
 - A Hostinger publica com `git clone`, que deixa a pasta `.git` na pasta do site. O `.htaccess` responde 404 para `/.git`.
 - O build põe no `.htaccess` um redirecionamento 301 para o endereço oficial. Ele vale só quando `site_url` é um domínio próprio. A Hostinger costuma pôr a pasta do subdomínio dentro da pasta do domínio principal, e sem o 301 o site também abriria em `oseuprofissional.com.br/murillo-seguranca/`.
-- Depois de no ar:
-  - criar uma propriedade "Domínio" para `oseuprofissional.com.br` no Search Console, com verificação por TXT no DNS do hPanel. Ela cobre todos os profissionais;
-  - enviar o sitemap do subdomínio;
+- **Search Console (2026-12-11):** propriedade "Prefixo do URL" só do subdomínio, `https://murillo-seguranca.oseuprofissional.com.br/`. O usuário quer mexer só no Murillo, então não use a propriedade "Domínio" (cobriria o domínio inteiro) nem TXT no DNS.
+  - A verificação é pela tag `<meta name="google-site-verification" ...>` no `<head>` do `src/index.html`. **Nunca tire essa tag:** sem ela o Google perde a verificação.
+- Depois de verificado:
+  - enviar o sitemap do subdomínio e pedir a indexação da página;
   - criar o Perfil de Empresa do Murillo apontando para o subdomínio.
 
 - O build gera `site/.htaccess`, com cache, compressão, cabeçalhos de segurança e, quando há domínio próprio, o 301 para o endereço oficial. Ele não sobe para o GitHub Pages, que ignora arquivos ocultos.
@@ -159,7 +160,7 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 1. Rode o build.
 2. `publish_files` no slug acima, com `mode: "replace"` (remove imagens antigas que saíram do site), `index.html` vindo de `previa/index.html` e os demais arquivos de `site/` (css, js, img, ícones, og.jpg, robots.txt, llms.txt). **Não envie `site/fontes/` nem os `.mp4` de `site/video/`**: são binários que não dá para revisar antes de publicar. As capas dos vídeos (`site/video/*-capa.webp`) vão.
    - Na prévia, a capa aparece, mas o vídeo não toca: ela só aceita vídeos enviados junto e bloqueia os de outro endereço. Os vídeos tocam no GitHub Pages.
-3. Na prévia, o `<title>` vira o título do artefato ("Site do Murillo"). O site real mantém o título de SEO.
+3. Na prévia, o `<title>` vira o título do artefato ("Segurança Murillo"). O site real mantém o título de SEO.
 
 ## Decisões de design (frontend-design)
 
@@ -182,7 +183,7 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 ## Pendências
 
 - Agora que está publicado na Hostinger:
-  - Search Console (propriedade "Domínio") e Bing Webmaster;
+  - Search Console (prefixo do URL, ver "Hostinger"): verificar, enviar o sitemap e pedir a indexação. Depois, Bing Webmaster (importando do Search Console);
   - perfil no Google (Perfil de Empresa, como "atende na região", sem endereço), apontando para o subdomínio.
 - Opcional: curso de vigilante/CNV, anos de experiência e depoimentos reais, se ele tiver. Entram só com confirmação.
 - Opcional: se ele atende a Grande SP ou faz casamentos e festas de 15 anos. Entra no texto só com confirmação.
