@@ -208,6 +208,10 @@ def telefone_internacional(digitos):
     return "+" + d
 
 
+def nome_completo(dados):
+    return f'{dados["nome"]} {dados.get("sobrenome", "")}'.strip()
+
+
 def lista_famosos(dados):
     """Normaliza a lista: aceita só o nome (texto) ou o objeto com nome, descrição e foto."""
     saida = []
@@ -351,7 +355,8 @@ def jsonld(dados, url_hero):
     pessoa = {
         "@type": "Person",
         "@id": u("#murillo"),
-        "name": dados["nome"],
+        "name": nome_completo(dados),
+        "givenName": dados["nome"],
         "jobTitle": dados["funcao"],
         "description": "Segurança com experiência em eventos de alto padrão, shows, camarins e bastidores, e no acompanhamento de artistas e personalidades. Tem CNH e faz deslocamentos com o cliente.",
         "image": u(url_hero),
@@ -364,7 +369,7 @@ def jsonld(dados, url_hero):
         "@type": "ProfessionalService",
         "@id": u("#servico"),
         "name": dados.get("nome_site") or dados["nome"],
-        "alternateName": f'{dados["nome"]}, segurança pessoal e de eventos',
+        "alternateName": f'{nome_completo(dados)}, segurança pessoal e de eventos',
         "description": f'Segurança pessoal, de artistas e de eventos em {dados["cidade"]}: festas particulares, eventos corporativos, shows, camarotes, camarins e acompanhamento de artistas e personalidades.',
         "image": u(url_hero),
         "telephone": tel,
@@ -378,6 +383,8 @@ def jsonld(dados, url_hero):
             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s}} for s in SERVICOS],
         },
     }
+    if dados.get("sobrenome"):
+        pessoa["familyName"] = dados["sobrenome"]
     grafo = [pessoa, servico]
     for v in lista_videos(dados):
         grafo.append({
@@ -457,7 +464,7 @@ def textos_para_robos(dados):
     )
     llms = (
         f'# {dados.get("nome_site") or dados["nome"]}: segurança pessoal e de eventos em {dados["cidade"]}\n\n'
-        f'> {dados["nome"]} é segurança pessoal, de artistas e de eventos de alto padrão em {dados["cidade"]} - {dados["uf"]}. '
+        f'> {nome_completo(dados)} é segurança pessoal, de artistas e de eventos de alto padrão em {dados["cidade"]} - {dados["uf"]}. '
         "Atende festas particulares, eventos corporativos, shows, camarotes e camarins, e faz proteção e acompanhamento de artistas e personalidades. "
         f'Tem CNH e faz deslocamentos com o cliente. Orçamentos pelo WhatsApp {dados["telefone_exibicao"]}.\n\n'
         "## Contato\n"
@@ -507,6 +514,7 @@ def main():
         "HEAD_URLS": head_urls,
         "OG_IMAGEM": esc((base or "") + "og.jpg"),
         "NOME": esc(dados["nome"]),
+        "NOME_COMPLETO": esc(nome_completo(dados)),
         "NOME_SITE": esc(dados.get("nome_site") or dados["nome"]),
         "DEV_NOME": esc(dados["dev"]["nome"]),
         "DEV_URL": esc(dados["dev"]["url"]),

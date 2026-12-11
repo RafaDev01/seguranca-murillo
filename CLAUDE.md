@@ -6,7 +6,7 @@ Landing page que apresenta o trabalho do **Murillo** (com dois L) como **seguran
 - no GitHub Pages, em `https://rafadev01.github.io/seguranca-murillo/`, publicado automaticamente a cada envio para a `main`;
 - numa prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`).
 
-Faltam a confirmação do sobrenome e da grafia de alguns nomes (ver "Pendências").
+O conteúdo está todo confirmado. O que resta é opcional (ver "Pendências").
 
 ## Conteúdo (fonte: `assets/curriculo.txt`)
 
@@ -26,13 +26,14 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
   - no `og:site_name`, na marca do topo e do rodapé;
   - no JSON-LD (ProfessionalService e WebSite) e no título da prévia do claude.ai.
 - O título grande da página continua sendo o nome dele, "Murillo".
+- O nome completo, **Murillo Afonso** (`sobrenome` em `src/dados.json`, confirmado em 2026-12-11), aparece só no que o Google lê: a descrição da página, o JSON-LD (Person e `alternateName` do ProfessionalService) e o `llms.txt`. Na tela e nos textos fica só "Murillo" (decisão do usuário).
 - Rodapé: "Site desenvolvido por RafaDev01", com o nome linkando para o LinkedIn do desenvolvedor (`dev` em `src/dados.json`). O desenvolvedor é o usuário.
 
 ### Contato (já no site, via `src/dados.json`)
 
 | Campo | Valor |
 |---|---|
-| Nome | Murillo (sobrenome a confirmar) |
+| Nome | Murillo Afonso (com S) |
 | WhatsApp | (11) 94511-9373 → `https://wa.me/5511945119373` |
 | E-mail | murillo5225@hotmail.com.br (no currículo está `.bR`; use esta versão) |
 | Cidade | São Paulo - SP (sem endereço de rua: segurança não divulga endereço) |
@@ -55,7 +56,7 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 
 - Nos nomes de arquivo do Geraldo Rufino há um espaço antes de `_Geraldo` ("motivacional _Geraldo"). Use o nome exato.
 - `17_...Yuri_Alberto.webp` tem o mesmo conteúdo de `36.webp`, e `20_...Geraldo_Rufino.webp` o mesmo de `37.webp`: são cópias idênticas.
-- A grafia exibida foi normalizada para "Jotape", "Papi Coisa Linda" e "Big Mike", porque nos arquivos estava em maiúsculas. Se o usuário corrigir, ajuste em `src/dados.json`.
+- A grafia exibida foi normalizada para "Jotape", "Papi Coisa Linda" e "Big Mike", porque nos arquivos estava em maiúsculas. O usuário confirmou essa grafia em 2026-12-11.
 - A lista fica em `famosos` no `src/dados.json`: nome, descrição, foto, foco, zoom e texto alternativo. O build também cita os nomes na resposta "Você já trabalhou com artistas e famosos?" e no `llms.txt`.
 - Com a lista vazia, a seção volta a mostrar espaços de prévia. Nunca publique o site real assim.
 - Não invente nomes. Não identifique famosos pelo rosto nas fotos: só o usuário diz quem é quem. Os famosos de uma foto nunca se repetem na galeria.
@@ -173,8 +174,6 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 
 ## Pendências
 
-- Confirmar a grafia exibida de "Jotape", "Papi Coisa Linda" e "Big Mike".
-- Confirmar se "Afonso" é o sobrenome.
 - Domínio próprio (opcional): hoje o site está no endereço do GitHub Pages. Se o usuário quiser um domínio, siga "Publicação (GitHub Pages)".
 - Opcional: curso de vigilante/CNV, anos de experiência e depoimentos reais, se ele tiver. Entram só com confirmação.
 - Depois de publicado: perfil no Google (Google Meu Negócio, como "atende na região", sem endereço) e Search Console/Bing Webmaster.

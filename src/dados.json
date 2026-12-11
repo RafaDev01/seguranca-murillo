@@ -5,6 +5,8 @@
   "_site_url": "Endereço final do site, com https e barra no fim (ex.: https://www.exemplo.com.br/). Enquanto estiver vazio, o build não gera canonical, sitemap nem URLs absolutas.",
 
   "nome": "Murillo",
+  "sobrenome": "Afonso",
+  "_sobrenome": "O título grande e os textos usam só o nome. O nome completo vai para a descrição da página, o JSON-LD e o llms.txt (para quem buscar o nome completo no Google).",
   "nome_site": "Segurança Murillo",
   "funcao": "Segurança pessoal, de artistas e de eventos",
   "dev": {"nome": "RafaDev01", "url": "https://www.linkedin.com/in/rafaelnascimento1999/"},
