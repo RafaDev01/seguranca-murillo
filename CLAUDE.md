@@ -6,7 +6,7 @@ Landing page que apresenta o trabalho do **Murillo** (com dois L) como **seguran
 - no GitHub Pages, em `https://rafadev01.github.io/seguranca-murillo/`, publicado automaticamente a cada envio para a `main`;
 - numa prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`).
 
-O conteúdo está todo confirmado. Falta ligar o endereço final, `seguranca-murillo.oseuprofissional.com.br`, na Hostinger (ver "Pendências").
+O conteúdo está todo confirmado. Falta ligar o endereço final, `murillo-seguranca.oseuprofissional.com.br`, na Hostinger (ver "Pendências").
 
 ## Conteúdo (fonte: `assets/curriculo.txt`)
 
@@ -119,7 +119,8 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 
 O site vai para o servidor do usuário na Hostinger, com publicação automática pelo GitHub (decisão do usuário).
 
-**Endereço final (decisão do usuário, 2026-12-11): `https://seguranca-murillo.oseuprofissional.com.br/`**
+**Endereço final (decisão do usuário, 2026-12-11): `https://murillo-seguranca.oseuprofissional.com.br/`**
+- O nome começa pelo profissional (`murillo-seguranca`), ao contrário do repositório e do github.io, que continuam `seguranca-murillo`. A primeira escolha era `seguranca-murillo.oseuprofissional.com.br`, trocada pelo usuário no mesmo dia. Não "corrija" um pelo outro.
 - É um subdomínio do domínio do usuário, `oseuprofissional.com.br`, que vai ter vários profissionais. O Murillo é um deles.
 - Com subdomínio, o Google mostra nos resultados o nome "Segurança Murillo" e o ícone dele. O `robots.txt` e o sitemap do build valem como estão.
 - O domínio usa o DNS da Hostinger (`dns-parking.com`). Ao criar o subdomínio no hPanel, o registro de DNS é criado sozinho.
@@ -129,7 +130,7 @@ O site vai para o servidor do usuário na Hostinger, com publicação automátic
   2. troca-se `site_url` pelo endereço final;
   3. roda-se o build;
   4. faz-se o commit e o envio. O workflow publica na Hostinger, e é preciso conferir o endereço.
-- O build põe no `.htaccess` um redirecionamento 301 para o endereço oficial. Ele vale só quando `site_url` é um domínio próprio. A Hostinger costuma pôr a pasta do subdomínio dentro da pasta do domínio principal, e sem o 301 o site também abriria em `oseuprofissional.com.br/seguranca-murillo/`.
+- O build põe no `.htaccess` um redirecionamento 301 para o endereço oficial. Ele vale só quando `site_url` é um domínio próprio. A Hostinger costuma pôr a pasta do subdomínio dentro da pasta do domínio principal, e sem o 301 o site também abriria em `oseuprofissional.com.br/murillo-seguranca/`.
 - Depois de no ar:
   - criar uma propriedade "Domínio" para `oseuprofissional.com.br` no Search Console, com verificação por TXT no DNS do hPanel. Ela cobre todos os profissionais;
   - enviar o sitemap do subdomínio;
@@ -140,7 +141,7 @@ O site vai para o servidor do usuário na Hostinger, com publicação automátic
 - **`HOSTINGER_PASTA` é obrigatória** e não tem padrão.
   - O envio falha se ela faltar, se não terminar com `/` ou se for a raiz de um domínio (qualquer caminho terminado em `public_html/`). A raiz poria a página do Murillo no lugar da página inicial do domínio.
   - Com uma conta FTP só da pasta do subdomínio, use `./`.
-  - Com a conta FTP principal, use o caminho da pasta, por exemplo `public_html/seguranca-murillo/` ou `domains/oseuprofissional.com.br/public_html/seguranca-murillo/`.
+  - Com a conta FTP principal, use o caminho da pasta, por exemplo `public_html/murillo-seguranca/` ou `domains/oseuprofissional.com.br/public_html/murillo-seguranca/`.
 - Variáveis opcionais, com os padrões:
 
 | Variável | Padrão | Observação |
@@ -199,7 +200,7 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 
 ## Pendências
 
-- **Ligar a Hostinger em `seguranca-murillo.oseuprofissional.com.br`** (ver "Hostinger", em "Ordem para ligar"). Em 2026-12-11 ficou esperando o usuário criar o subdomínio, a conta FTP e os segredos.
+- **Ligar a Hostinger em `murillo-seguranca.oseuprofissional.com.br`** (ver "Hostinger", em "Ordem para ligar"). Em 2026-12-11 ficou esperando o usuário criar o subdomínio, a conta FTP e os segredos.
 - Depois de publicado:
   - Search Console (propriedade "Domínio") e Bing Webmaster;
   - perfil no Google (Perfil de Empresa, como "atende na região", sem endereço), apontando para o subdomínio.
