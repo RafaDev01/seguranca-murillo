@@ -19,6 +19,15 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 - **Serviços:** festas particulares, eventos corporativos, shows, camarotes, camarins, artistas e segurança pessoal.
 - Nenhuma credencial entra sem confirmação ("vigilante", "credenciado", "curso de formação", CNV da Polícia Federal, "armado"), porque o currículo não cita nenhuma.
 
+### Nome do site e crédito
+
+- O nome do site é **"Segurança Murillo"** (`nome_site` em `src/dados.json`). Aparece:
+  - no título da aba: "Segurança Murillo | Segurança pessoal e de eventos em SP";
+  - no `og:site_name`, na marca do topo e do rodapé;
+  - no JSON-LD (ProfessionalService e WebSite) e no título da prévia do claude.ai.
+- O título grande da página continua sendo o nome dele, "Murillo".
+- Rodapé: "Site desenvolvido por RafaDev01", com o nome linkando para o LinkedIn do desenvolvedor (`dev` em `src/dados.json`). O desenvolvedor é o usuário.
+
 ### Contato (já no site, via `src/dados.json`)
 
 | Campo | Valor |
