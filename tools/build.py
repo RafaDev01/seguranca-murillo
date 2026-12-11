@@ -426,12 +426,20 @@ def imagem_compartilhamento(dados):
     tela.save(SAIDA / "og.jpg", "JPEG", quality=86, optimize=True, progressive=True)
 
 
+def desenhar_icone(lado):
+    """O "M" branco no grafite, desenhado direto no tamanho pedido (fica nítido)."""
+    fonte = ImageFont.truetype(str(SRC / "fontes" / "sofia-sans-extra-condensed-800.ttf"), round(lado * 150 / 180))
+    ic = Image.new("RGB", (lado, lado), TERNO)
+    ImageDraw.Draw(ic).text((lado / 2, lado * 96 / 180), "M", font=fonte, fill=CAMISA, anchor="mm")
+    return ic
+
+
 def icones():
-    fonte = ImageFont.truetype(str(SRC / "fontes" / "sofia-sans-extra-condensed-800.ttf"), 150)
-    ic = Image.new("RGB", (180, 180), TERNO)
-    ImageDraw.Draw(ic).text((90, 96), "M", font=fonte, fill=CAMISA, anchor="mm")
+    ic = desenhar_icone(180)
     ic.save(SAIDA / "icone-180.png", optimize=True)
     ic.resize((32, 32), Image.LANCZOS).save(SAIDA / "icone-32.png", optimize=True)
+    # para o Google: ele recomenda ícone quadrado maior que 48px, num formato da lista dele (PNG sim, SVG não)
+    desenhar_icone(192).save(SAIDA / "icone-192.png", optimize=True)
     escrever(
         SAIDA / "favicon.svg",
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
@@ -441,16 +449,37 @@ def icones():
     )
 
 
-def textos_para_robos(dados):
+def impressao_conteudo(pagina):
+    """Impressão do conteúdo da página. Tira os ?v= do css/js: mudança só no visual não é conteúdo novo."""
+    return hashlib.sha1(re.sub(r"\?v=[0-9a-f]+", "", pagina).encode("utf-8")).hexdigest()[:12]
+
+
+def estado_sitemap():
+    """Impressão e data guardadas no sitemap atual. Lido antes de o build esvaziar a pasta site/."""
+    arq = SAIDA / "sitemap.xml"
+    if not arq.exists():
+        return None, None
+    texto = arq.read_text(encoding="utf-8")
+    imp = re.search(r"impressão do conteúdo: ([0-9a-f]+)", texto)
+    data = re.search(r"<lastmod>([^<]+)</lastmod>", texto)
+    return (imp.group(1) if imp else None), (data.group(1) if data else None)
+
+
+def textos_para_robos(dados, pagina, anterior):
     base = dados.get("site_url", "").strip()
     robots = "User-agent: *\nAllow: /\n"
     if base:
         robots += f"\nSitemap: {base}sitemap.xml\n"
+        # o Google só confia no lastmod se ele for fiel: a data muda quando o conteúdo muda, não a cada build
+        imp = impressao_conteudo(pagina)
+        imp_ant, data_ant = anterior
+        lastmod = data_ant if (imp == imp_ant and data_ant) else date.today().isoformat()
         escrever(
             SAIDA / "sitemap.xml",
             '<?xml version="1.0" encoding="UTF-8"?>\n'
+            f"<!-- Gerado por tools/build.py. O lastmod só muda quando muda a impressão do conteúdo: {imp} -->\n"
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            f"  <url><loc>{esc(base)}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n"
+            f"  <url><loc>{esc(base)}</loc><lastmod>{lastmod}</lastmod></url>\n"
             "</urlset>\n",
         )
     escrever(SAIDA / "robots.txt", robots)
@@ -480,6 +509,7 @@ def textos_para_robos(dados):
 
 def main():
     dados = json.loads((SRC / "dados.json").read_text(encoding="utf-8"))
+    sitemap_anterior = estado_sitemap()
     if SAIDA.exists():
         conteudo = list(SAIDA.iterdir())
         if conteudo and not MARCA.exists():
@@ -562,7 +592,7 @@ def main():
 
     imagem_compartilhamento(dados)
     icones()
-    textos_para_robos(dados)
+    textos_para_robos(dados, pagina, sitemap_anterior)
 
     total = sum(p.stat().st_size for p in SAIDA.rglob("*") if p.is_file())
     fotos = list((SAIDA / "img").glob("*.webp"))

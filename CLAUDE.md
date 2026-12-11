@@ -147,6 +147,12 @@ O site vai para o servidor do usuário na Hostinger, com publicação automátic
 
 O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:5 e 8:5, versões grandes para o visor), `index.html` com dados estruturados JSON-LD (Person + ProfessionalService; WebSite só com `site_url`), `og.jpg` (imagem de compartilhamento 1200x630), ícones, `robots.txt`, `llms.txt` e, quando houver `site_url`, `sitemap.xml`, canonical e URLs absolutas.
 
+- Ícones: `favicon.svg` para os navegadores e `icone-192.png` para o Google. O Google pede mais de 48px e não lista SVG entre os formatos aceitos.
+- O `lastmod` do sitemap só muda quando o conteúdo da página muda. A impressão do conteúdo fica num comentário do próprio `site/sitemap.xml`, e mudança só no CSS ou no JS não conta. O Google ignora `lastmod` que muda a cada publicação.
+- No github.io (site numa subpasta):
+  - o Google não lê o `robots.txt` da pasta do site, então o sitemap tem que ser enviado no Search Console;
+  - o Google não mostra o nome do site nem o ícone nos resultados, porque só faz isso para domínios e subdomínios. Com domínio próprio, os dois passam a funcionar.
+
 ### Como atualizar a prévia no claude.ai
 
 1. Rode o build.
