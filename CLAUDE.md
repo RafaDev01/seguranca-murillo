@@ -81,7 +81,7 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 ### Publicação (GitHub Pages)
 
 - `.github/workflows/pages.yml` publica a pasta `site/` a cada envio para a `main`. Ele não roda o build: **rode `tools/build.py` antes de fazer o commit**.
-- O GitHub precisa estar com Settings > Pages > Source = "GitHub Actions". É uma configuração feita uma vez só, pelo usuário.
+- O GitHub precisa estar com Settings > Pages > Source = "GitHub Actions". O usuário fez essa configuração em 2026-12-10.
 - Endereço: `https://rafadev01.github.io/seguranca-murillo/`, que está em `site_url` no `src/dados.json`. Por isso o build gera canonical, `og:url`, a imagem de compartilhamento com endereço completo e o sitemap.
 - Se um dia houver domínio próprio:
   1. troque `site_url` e rode o build;
