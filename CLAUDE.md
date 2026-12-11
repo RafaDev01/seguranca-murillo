@@ -21,9 +21,9 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 ### Nome do site e crédito
 
 - O nome do site é **"Segurança Murillo"** (`nome_site` em `src/dados.json`). Aparece:
-  - no título da aba: "Segurança Murillo | Segurança pessoal e de eventos em SP";
   - no `og:site_name`, na marca do topo e do rodapé;
   - no JSON-LD (ProfessionalService e WebSite) e no título da prévia do claude.ai.
+- O título da aba começa só pelo nome dele (decisão do usuário, 2026-12-11): "Murillo | Segurança pessoal e de eventos em SP". O `og:title` segue o mesmo padrão ("... em São Paulo").
 - O título grande da página continua sendo o nome dele, "Murillo".
 - O nome completo, **Murillo Afonso** (`sobrenome` em `src/dados.json`, confirmado em 2026-12-11), aparece só no que o Google lê: a descrição da página, o JSON-LD (Person e `alternateName` do ProfessionalService) e o `llms.txt`. Na tela e nos textos fica só "Murillo" (decisão do usuário).
 - Rodapé: "Site desenvolvido por RafaDev01", com o nome linkando para o LinkedIn do desenvolvedor (`dev` em `src/dados.json`). O desenvolvedor é o usuário.
@@ -105,7 +105,7 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 - `.github/workflows/pages.yml` publica a pasta `site/` a cada envio para a `main`. Ele não roda o build: **rode `tools/build.py` antes de fazer o commit**.
 - O GitHub precisa estar com Settings > Pages > Source = "GitHub Actions". O usuário fez essa configuração em 2026-12-10.
 - **Não use "Deploy from a branch":** nesse modo o GitHub publica a raiz do repositório (aparece o README no lugar do site) por cima do workflow. Isso já aconteceu uma vez.
-- Para saber se o site certo está no ar, abra o endereço e confira o título: tem que ser "Segurança Murillo | Segurança pessoal e de eventos em SP".
+- Para saber se o site certo está no ar, abra o endereço e confira o título: tem que ser "Murillo | Segurança pessoal e de eventos em SP".
 - Endereço: `https://rafadev01.github.io/seguranca-murillo/`. Desde 2026-12-11 o `site_url` é o endereço da Hostinger, então a cópia do github.io tem canonical, `og:url` e imagem de compartilhamento apontando para o subdomínio. Isso não atrapalha o Google.
 - Para conferir a publicação sem login: `https://api.github.com/repos/RafaDev01/seguranca-murillo/actions/runs`.
 - O endereço oficial é o da Hostinger. O GitHub Pages ficou como cópia: o usuário pode desligar ou manter.
@@ -138,7 +138,7 @@ O site fica no servidor do usuário na Hostinger, com publicação automática p
 - O build gera `site/.htaccess`, com cache, compressão, cabeçalhos de segurança e, quando há domínio próprio, o 301 para o endereço oficial. Ele não sobe para o GitHub Pages, que ignora arquivos ocultos.
 - O HTTPS obrigatório fica no painel da Hostinger (Forçar HTTPS), não no `.htaccess`.
 - `estilo.css` e `script.js` levam `?v=<impressão do conteúdo>` no `index.html`. Por isso o cache pode ser longo e as mudanças aparecem na hora.
-- Para saber se o site certo está no ar, abra o endereço e confira o título: "Segurança Murillo | Segurança pessoal e de eventos em SP".
+- Para saber se o site certo está no ar, abra o endereço e confira o título: "Murillo | Segurança pessoal e de eventos em SP".
 
 ### Como gerar o site
 
