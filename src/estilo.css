@@ -161,6 +161,7 @@ ul,dl{margin:0}
 .orcamento-foto{margin:0 calc(var(--lateral) * -1)}
 .orcamento-foto img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 36%}
 .orcamento-lead{max-width:48ch;margin:16px 0 0;color:var(--nevoa)}
+.destaque{padding:.12em .45em;border-radius:3px;background:var(--veludo);box-shadow:inset 3px 0 0 var(--veludo-vivo);color:var(--camisa);font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pedido{margin-top:32px;padding:clamp(20px,3vw,32px);border:1px solid var(--linha);border-radius:8px;background:var(--grafite)}
 .tipos{margin:0;padding:0;border:0}
 .tipos legend{margin-bottom:12px;padding:0;font-size:15px;font-weight:600}
