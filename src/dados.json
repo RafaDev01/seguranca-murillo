@@ -26,6 +26,14 @@
   ],
   "vagas_previa": 6,
 
+  "_videos": "Vídeos do Murillo trabalhando (originais em assets/videos, que não vão para o GitHub). Depois de mudar, rode tools/videos.py e depois tools/build.py. capa = segundo usado como imagem de capa; fim = corta o vídeo nesse segundo; borrar = [x, y, largura, altura] de uma área a apagar (ex.: @ do Instagram gravado na imagem).",
+  "videos_data": "2026-12-10",
+  "videos": [
+    {"arquivo": "advogada_paula_teodoro.mp4", "nome": "Paula Teodoro", "descricao": "Advogada", "capa": 9.6, "alt": "Murillo acompanha a advogada Paula Teodoro no palco do RM Summit São Paulo"},
+    {"arquivo": "cerimonialista_Anderson_prudente.mp4", "nome": "Anderson Prudente", "descricao": "Cerimonialista", "capa": 18.0, "fim": 22.3, "alt": "Murillo recebe e cumprimenta convidados em um evento, em vídeo do cerimonialista Anderson Prudente"},
+    {"arquivo": "DJ_JOTTAA.mp4", "nome": "DJ Jottaa", "descricao": "", "capa": 4.0, "borrar": [174, 722, 130, 28], "alt": "DJ Jottaa grava um vídeo sorrindo ao lado do Murillo em um evento"}
+  ],
+
   "hero": {
     "arquivo": "12.webp",
     "nome": "murillo-seguranca-retrato-estudio",

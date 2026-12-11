@@ -159,6 +159,21 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 
 ## Pendências
 
+- **Vídeos (em andamento, 2026-12-10).** Nada disso foi enviado ao GitHub ainda.
+  - Já feito:
+    - FFmpeg instalado via `pip install imageio-ffmpeg`, com autorização do usuário.
+    - `tools/videos.py` comprime os vídeos de `assets/videos` para `src/videos/` (11,9 MB viraram 5,0 MB), borra o @ do Instagram do Murillo no vídeo do DJ, corta o final com o logo do Instagram no do Anderson e gera as capas.
+    - Lista `videos` cadastrada em `src/dados.json`.
+    - No `tools/build.py`: `bloco_videos`, VideoObject no JSON-LD, cópia para `site/video/` e mp4 no `.htaccess`.
+    - `assets/videos/` está no `.gitignore`.
+  - Falta:
+    1. pôr `{{VIDEOS}}` logo depois de `{{FAMOSOS}}` em `src/index.html`;
+    2. criar o símbolo `#i-play` no sprite;
+    3. criar o `<video id="visor-video" controls playsinline preload="none" hidden>` no visor;
+    4. estilos `.videos-bloco` / `.videos` (3 colunas de capas 9:16 na faixa bordô, botão play e duração) e o vídeo no visor;
+    5. em `script.js`, incluir o grupo `lista-videos` e tocar o vídeo no visor quando `data-tipo="video"`. Pausar ao fechar, e as setas e o arrastar não podem atrapalhar a barra do vídeo;
+    6. testar, fazer o commit, enviar e republicar a prévia.
+
 - Vídeos com alguns famosos (o usuário vai mandar; ver "Pessoas famosas atendidas").
 - Confirmar a grafia exibida de "Jotape", "Papi Coisa Linda" e "Big Mike".
 - Confirmar se "Afonso" é o sobrenome.

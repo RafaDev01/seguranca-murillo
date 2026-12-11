@@ -64,6 +64,7 @@ DirectoryIndex index.html
 <IfModule mod_mime.c>
   AddType image/webp .webp
   AddType font/woff2 .woff2
+  AddType video/mp4 .mp4
   AddCharset utf-8 .html .css .js .txt .xml .svg
 </IfModule>
 
@@ -84,6 +85,7 @@ DirectoryIndex index.html
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -265,6 +267,58 @@ def bloco_famosos(dados):
     )
 
 
+VIDEOS_SRC = SRC / "videos"
+
+
+def lista_videos(dados):
+    """Vídeos já preparados por tools/videos.py (src/videos), com duração e tamanho."""
+    if not dados.get("videos"):
+        return []
+    info_arq = VIDEOS_SRC / "info.json"
+    if not info_arq.exists():
+        sys.exit("Há vídeos em src/dados.json, mas src/videos/info.json não existe. Rode tools/videos.py antes.")
+    info = json.loads(info_arq.read_text(encoding="utf-8"))
+    saida = []
+    for v in dados["videos"]:
+        base = f"murillo-com-{slug(v['nome'])}"
+        if base not in info or not (VIDEOS_SRC / f"{base}.mp4").exists():
+            sys.exit(f"O vídeo {base} não foi preparado. Rode tools/videos.py.")
+        saida.append({**v, "base": base, **info[base]})
+    return saida
+
+
+def minutos(segundos):
+    s = round(segundos)
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def bloco_videos(dados):
+    videos = lista_videos(dados)
+    if not videos:
+        return ""
+    itens = []
+    for v in videos:
+        mp4 = f"video/{v['base']}.mp4"
+        capa = f"video/{v['base']}-capa.webp"
+        rotulo = v["nome"] + (f", {v['descricao'].lower()}" if v.get("descricao") else "")
+        papel = f'<span class="papel">{esc(v["descricao"])}</span>' if v.get("descricao") else ""
+        itens.append(
+            f'          <li><a class="video-item" href="{mp4}" data-tipo="video" data-poster="{capa}" data-w="{v["largura"]}" data-h="{v["altura"]}" '
+            f'aria-label="{esc(f"Assistir ao vídeo com {rotulo} ({round(v["duracao"])} segundos)")}">'
+            f'<img src="{capa}" width="{v["largura"]}" height="{v["altura"]}" alt="{esc(v["alt"])}" loading="lazy" decoding="async">'
+            f'<span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>'
+            f'<span class="duracao" aria-hidden="true">{minutos(v["duracao"])}</span></a>'
+            f'<p class="video-nome"><strong class="artista">{esc(v["nome"])}</strong>{papel}</p></li>'
+        )
+    return (
+        '      <div class="videos-bloco">\n'
+        '        <h3>Em vídeo</h3>\n'
+        '        <p>Momentos de trabalho, gravados por quem estava lá.</p>\n'
+        '        <ul class="videos" id="lista-videos">\n' + "\n".join(itens) + "\n        </ul>\n"
+        "      </div>"
+    )
+
+
 def bloco_galeria(dados):
     linhas = []
     visiveis = int(dados.get("galeria_visiveis_no_celular", 12))
@@ -325,6 +379,17 @@ def jsonld(dados, url_hero):
         },
     }
     grafo = [pessoa, servico]
+    for v in lista_videos(dados):
+        grafo.append({
+            "@type": "VideoObject",
+            "name": f"Murillo com {v['nome']}",
+            "description": v["alt"],
+            "thumbnailUrl": u(f"video/{v['base']}-capa.webp"),
+            "contentUrl": u(f"video/{v['base']}.mp4"),
+            "uploadDate": dados.get("videos_data", date.today().isoformat()),
+            "duration": f"PT{round(v['duracao'])}S",
+            "inLanguage": "pt-BR",
+        })
     if base:
         pessoa["url"] = base
         servico["url"] = base
@@ -457,6 +522,7 @@ def main():
         "SOBRE_SRC": sobre[0][0], "SOBRE_SRCSET": srcset(sobre), "SOBRE_W": str(sobre[-1][1]), "SOBRE_H": str(sobre[-1][2]), "SOBRE_ALT": esc(dados["sobre"]["alt"]),
         "FIM_SRC": fim[0][0], "FIM_SRCSET": srcset(fim), "FIM_W": str(fim[-1][1]), "FIM_H": str(fim[-1][2]), "FIM_ALT": esc(dados["fim"]["alt"]),
         "FAMOSOS": bloco_famosos(dados),
+        "VIDEOS": bloco_videos(dados),
         "FAQ_ARTISTAS": faq_artistas(dados),
         "GALERIA": bloco_galeria(dados),
         "GALERIA_N": str(len(dados["galeria"])),
@@ -479,6 +545,11 @@ def main():
     for f in (SRC / "fontes").glob("*.woff2"):
         shutil.copy2(f, SAIDA / "fontes" / f.name)
     shutil.copy2(SRC / "fontes" / "OFL.txt", SAIDA / "fontes" / "OFL.txt")
+    if lista_videos(dados):
+        (SAIDA / "video").mkdir(exist_ok=True)
+        for v in lista_videos(dados):
+            for nome in (f"{v['base']}.mp4", f"{v['base']}-capa.webp"):
+                shutil.copy2(VIDEOS_SRC / nome, SAIDA / "video" / nome)
     escrever(SAIDA / ".htaccess", HTACCESS)
 
     imagem_compartilhamento(dados)

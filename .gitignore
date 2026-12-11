@@ -7,6 +7,10 @@ previa/
 # Currículo original: tem o Instagram pessoal, que o cliente não quer ligado ao site
 assets/curriculo.txt
 
+# Vídeos originais: nunca sobem (um deles tem o @ pessoal do Murillo gravado na imagem).
+# As versões tratadas ficam em src/videos/ e site/video/.
+assets/videos/
+
 # Fotos: bloqueadas por padrão. Só sobem as que o site usa (lista abaixo).
 # Para usar uma foto nova no site, acrescente uma linha "!assets/images/<arquivo>".
 # Nunca libere documentos pessoais.
