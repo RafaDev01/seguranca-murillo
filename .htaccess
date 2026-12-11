@@ -1,0 +1,48 @@
+# Gerado por tools/build.py para a Hostinger (Apache/LiteSpeed). Não edite em site/.
+# O HTTPS obrigatório fica no painel da Hostinger (Segurança > SSL > Forçar HTTPS).
+Options -Indexes
+
+# A Hostinger publica a branch hostinger com git clone, que deixa a pasta .git na pasta do site.
+RedirectMatch 404 /\.git
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType video/mp4 .mp4
+  AddCharset utf-8 .html .css .js .txt .xml .svg
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript text/plain application/xml image/svg+xml
+</IfModule>
+
+# css e js levam ?v=<impressão> no index.html, então podem ficar em cache por 1 ano.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Endereço oficial (site_url): quem chegar por outro, como dominio-principal/pasta/, vai para ele com 301.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} !^murillo\-seguranca\.oseuprofissional\.com\.br(:[0-9]+)?$ [NC]
+  RewriteRule ^(.*)$ https://murillo-seguranca.oseuprofissional.com.br/$1 [R=301,L]
+</IfModule>
