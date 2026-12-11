@@ -5,7 +5,9 @@
   "_site_url": "Endereço final do site, com https e barra no fim (ex.: https://www.exemplo.com.br/). Enquanto estiver vazio, o build não gera canonical, sitemap nem URLs absolutas.",
 
   "nome": "Murillo",
+  "nome_site": "Segurança Murillo",
   "funcao": "Segurança pessoal, de artistas e de eventos",
+  "dev": {"nome": "RafaDev01", "url": "https://www.linkedin.com/in/rafaelnascimento1999/"},
   "cidade": "São Paulo",
   "uf": "SP",
   "whatsapp": "5511945119373",

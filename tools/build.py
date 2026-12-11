@@ -309,7 +309,8 @@ def jsonld(dados, url_hero):
     servico = {
         "@type": "ProfessionalService",
         "@id": u("#servico"),
-        "name": f'{dados["nome"]}, segurança pessoal e de eventos',
+        "name": dados.get("nome_site") or dados["nome"],
+        "alternateName": f'{dados["nome"]}, segurança pessoal e de eventos',
         "description": f'Segurança pessoal, de artistas e de eventos em {dados["cidade"]}: festas particulares, eventos corporativos, shows, camarotes, camarins e acompanhamento de artistas e personalidades.',
         "image": u(url_hero),
         "telephone": tel,
@@ -390,7 +391,7 @@ def textos_para_robos(dados):
         else ""
     )
     llms = (
-        f'# {dados["nome"]}, segurança pessoal e de eventos em {dados["cidade"]}\n\n'
+        f'# {dados.get("nome_site") or dados["nome"]}: segurança pessoal e de eventos em {dados["cidade"]}\n\n'
         f'> {dados["nome"]} é segurança pessoal, de artistas e de eventos de alto padrão em {dados["cidade"]} - {dados["uf"]}. '
         "Atende festas particulares, eventos corporativos, shows, camarotes e camarins, e faz proteção e acompanhamento de artistas e personalidades. "
         f'Tem CNH e faz deslocamentos com o cliente. Orçamentos pelo WhatsApp {dados["telefone_exibicao"]}.\n\n'
@@ -441,6 +442,9 @@ def main():
         "HEAD_URLS": head_urls,
         "OG_IMAGEM": esc((base or "") + "og.jpg"),
         "NOME": esc(dados["nome"]),
+        "NOME_SITE": esc(dados.get("nome_site") or dados["nome"]),
+        "DEV_NOME": esc(dados["dev"]["nome"]),
+        "DEV_URL": esc(dados["dev"]["url"]),
         "FUNCAO": esc(dados["funcao"]),
         "CIDADE": esc(dados["cidade"]),
         "UF": esc(dados["uf"]),
