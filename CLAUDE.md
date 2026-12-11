@@ -2,7 +2,11 @@
 
 Landing page que apresenta o trabalho do **Murillo** (com dois L) como **segurança pessoal, segurança de artistas e segurança de eventos de alto padrão**. O objetivo da página é passar confiança e gerar pedidos de orçamento pelo WhatsApp. A pasta se chama `Murilo` por engano, mas o nome certo dele, em todo o site, é **Murillo**.
 
-**Situação (2026-12-10):** o site está pronto em `site/` e publicado como prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`), já com os 6 famosos. Faltam os vídeos dos famosos, a confirmação do sobrenome e a hospedagem (ver "Pendências").
+**Situação (2026-12-10):** o site está pronto em `site/`, já com os 6 famosos. Fica em dois lugares:
+- no GitHub Pages, em `https://rafadev01.github.io/seguranca-murillo/`, publicado automaticamente a cada envio para a `main`;
+- numa prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`).
+
+Faltam os vídeos dos famosos e a confirmação do sobrenome (ver "Pendências").
 
 ## Conteúdo (fonte: `assets/curriculo.txt`)
 
@@ -74,6 +78,17 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 - Nunca libere documentos pessoais nem fotos que o site não usa.
 - `site/` sobe junto (é o site pronto). O arquivo `site/.gerado-pelo-build` também precisa subir, porque o build usa ele para saber que pode limpar a pasta.
 
+### Publicação (GitHub Pages)
+
+- `.github/workflows/pages.yml` publica a pasta `site/` a cada envio para a `main`. Ele não roda o build: **rode `tools/build.py` antes de fazer o commit**.
+- O GitHub precisa estar com Settings > Pages > Source = "GitHub Actions". É uma configuração feita uma vez só, pelo usuário.
+- Endereço: `https://rafadev01.github.io/seguranca-murillo/`, que está em `site_url` no `src/dados.json`. Por isso o build gera canonical, `og:url`, a imagem de compartilhamento com endereço completo e o sitemap.
+- Se um dia houver domínio próprio:
+  1. troque `site_url` e rode o build;
+  2. crie `site/CNAME` com o domínio (pelo build, para não ser apagado);
+  3. configure o domínio em Settings > Pages.
+- Para conferir a publicação sem login: `https://api.github.com/repos/RafaDev01/seguranca-murillo/actions/runs`.
+
 ### Como gerar o site
 
 ```powershell
@@ -111,7 +126,7 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 - Vídeos com alguns famosos (o usuário vai mandar; ver "Pessoas famosas atendidas").
 - Confirmar a grafia exibida de "Jotape", "Papi Coisa Linda" e "Big Mike".
 - Confirmar se "Afonso" é o sobrenome.
-- Hospedagem e domínio: pergunte ao usuário antes de decidir. Com o domínio, preencha `site_url` e rode o build (gera canonical, sitemap e a imagem de compartilhamento com URL absoluta, que o WhatsApp exige).
+- Domínio próprio (opcional): hoje o site está no endereço do GitHub Pages. Se o usuário quiser um domínio, siga "Publicação (GitHub Pages)".
 - Opcional: curso de vigilante/CNV, anos de experiência e depoimentos reais, se ele tiver. Entram só com confirmação.
 - Depois de publicado: perfil no Google (Google Meu Negócio, como "atende na região", sem endereço) e Search Console/Bing Webmaster.
 
