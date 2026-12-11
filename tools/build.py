@@ -18,7 +18,7 @@ import time
 import unicodedata
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 from PIL import Image, ImageCms, ImageDraw, ImageFont
 
@@ -95,6 +95,24 @@ DirectoryIndex index.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 """
+
+def htaccess(dados):
+    """O .htaccess da Hostinger. Com domínio próprio em site_url, quem chegar por outro endereço vai
+    para o oficial com 301. A Hostinger costuma pôr a pasta do subdomínio dentro da pasta do domínio
+    principal, e o site também abriria em dominio-principal/pasta/ (conteúdo duplicado para o Google)."""
+    url = urlparse(dados.get("site_url", "").strip())
+    host = url.hostname or ""
+    if not host or host.endswith("github.io") or url.path not in ("", "/"):
+        return HTACCESS
+    return HTACCESS + (
+        "\n# Endereço oficial (site_url): quem chegar por outro, como dominio-principal/pasta/, vai para ele com 301.\n"
+        "<IfModule mod_rewrite.c>\n"
+        "  RewriteEngine On\n"
+        f"  RewriteCond %{{HTTP_HOST}} !^{re.escape(host)}(:[0-9]+)?$ [NC]\n"
+        f"  RewriteRule ^(.*)$ https://{host}/$1 [R=301,L]\n"
+        "</IfModule>\n"
+    )
+
 
 TERNO = (23, 27, 30)
 CAMISA = (243, 242, 238)
@@ -588,7 +606,7 @@ def main():
         for v in lista_videos(dados):
             for nome in (f"{v['base']}.mp4", f"{v['base']}-capa.webp"):
                 shutil.copy2(VIDEOS_SRC / nome, SAIDA / "video" / nome)
-    escrever(SAIDA / ".htaccess", HTACCESS)
+    escrever(SAIDA / ".htaccess", htaccess(dados))
 
     imagem_compartilhamento(dados)
     icones()

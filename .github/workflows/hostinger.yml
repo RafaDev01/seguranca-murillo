@@ -5,8 +5,13 @@
 #   FTP_SERVIDOR  servidor FTP da Hostinger (hPanel > Arquivos > Contas FTP)
 #   FTP_USUARIO   usuário FTP
 #   FTP_SENHA     senha FTP
+# Variável obrigatória (aba Variables):
+#   HOSTINGER_PASTA      pasta do subdomínio do Murillo no servidor, terminando com /
+#                        O domínio (oseuprofissional.com.br) tem vários profissionais: a raiz
+#                        (qualquer pasta terminada em public_html/) é recusada, porque o envio
+#                        poria a página do Murillo no lugar da página inicial.
+#                        Com uma conta FTP criada só para a pasta do subdomínio, use ./
 # Variáveis opcionais (aba Variables), se o padrão não servir:
-#   HOSTINGER_PASTA      pasta no servidor, terminando com /   (padrão: public_html/)
 #   HOSTINGER_PORTA      porta                                  (padrão: 21)
 #   HOSTINGER_PROTOCOLO  ftp, ftps ou ftps-legacy               (padrão: ftps)
 #   HOSTINGER_SEGURANCA  strict ou loose                        (padrão: loose)
@@ -32,13 +37,26 @@ jobs:
         id: conferir
         env:
           SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          PASTA: ${{ vars.HOSTINGER_PASTA }}
         run: |
           if [ -z "$SERVIDOR" ]; then
             echo "A Hostinger ainda não foi configurada (falta o segredo FTP_SERVIDOR). Nada foi enviado."
             echo "ativo=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ativo=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          case "$PASTA" in
+            "")
+              echo "::error::Falta a variável HOSTINGER_PASTA: a pasta do subdomínio do Murillo, terminando com /. Com uma conta FTP só dessa pasta, use ./"
+              exit 1 ;;
+            *public_html|*public_html/)
+              echo "::error::HOSTINGER_PASTA ($PASTA) é a raiz de um domínio: o envio substituiria a página inicial. Use a pasta do subdomínio do Murillo."
+              exit 1 ;;
+            */) ;;
+            *)
+              echo "::error::HOSTINGER_PASTA ($PASTA) tem que terminar com /"
+              exit 1 ;;
+          esac
+          echo "ativo=true" >> "$GITHUB_OUTPUT"
 
       - name: Baixar o repositório
         if: steps.conferir.outputs.ativo == 'true'
@@ -64,6 +82,6 @@ jobs:
           protocol: ${{ vars.HOSTINGER_PROTOCOLO || 'ftps' }}
           security: ${{ vars.HOSTINGER_SEGURANCA || 'loose' }}
           local-dir: ./site/
-          server-dir: ${{ vars.HOSTINGER_PASTA || 'public_html/' }}
+          server-dir: ${{ vars.HOSTINGER_PASTA }}
           exclude: |
             **/.gerado-pelo-build

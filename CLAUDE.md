@@ -6,7 +6,7 @@ Landing page que apresenta o trabalho do **Murillo** (com dois L) como **seguran
 - no GitHub Pages, em `https://rafadev01.github.io/seguranca-murillo/`, publicado automaticamente a cada envio para a `main`;
 - numa prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`).
 
-O conteúdo está todo confirmado. O que resta é opcional (ver "Pendências").
+O conteúdo está todo confirmado. Falta ligar o endereço final, `seguranca-murillo.oseuprofissional.com.br`, na Hostinger (ver "Pendências").
 
 ## Conteúdo (fonte: `assets/curriculo.txt`)
 
@@ -119,13 +119,32 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 
 O site vai para o servidor do usuário na Hostinger, com publicação automática pelo GitHub (decisão do usuário).
 
+**Endereço final (decisão do usuário, 2026-12-11): `https://seguranca-murillo.oseuprofissional.com.br/`**
+- É um subdomínio do domínio do usuário, `oseuprofissional.com.br`, que vai ter vários profissionais. O Murillo é um deles.
+- Com subdomínio, o Google mostra nos resultados o nome "Segurança Murillo" e o ícone dele. O `robots.txt` e o sitemap do build valem como estão.
+- O domínio usa o DNS da Hostinger (`dns-parking.com`). Ao criar o subdomínio no hPanel, o registro de DNS é criado sozinho.
+- Em 2026-12-11 o subdomínio ainda não existia. Por isso `site_url` continua no github.io: trocar antes quebraria a imagem de compartilhamento dos links do github.io.
+- **Ordem para ligar:**
+  1. o usuário cria o subdomínio e uma conta FTP só da pasta dele, ativa o SSL e cadastra os segredos e a `HOSTINGER_PASTA` no GitHub;
+  2. troca-se `site_url` pelo endereço final;
+  3. roda-se o build;
+  4. faz-se o commit e o envio. O workflow publica na Hostinger, e é preciso conferir o endereço.
+- O build põe no `.htaccess` um redirecionamento 301 para o endereço oficial. Ele vale só quando `site_url` é um domínio próprio. A Hostinger costuma pôr a pasta do subdomínio dentro da pasta do domínio principal, e sem o 301 o site também abriria em `oseuprofissional.com.br/seguranca-murillo/`.
+- Depois de no ar:
+  - criar uma propriedade "Domínio" para `oseuprofissional.com.br` no Search Console, com verificação por TXT no DNS do hPanel. Ela cobre todos os profissionais;
+  - enviar o sitemap do subdomínio;
+  - criar o Perfil de Empresa do Murillo apontando para o subdomínio.
+
 - `.github/workflows/hostinger.yml` envia a pasta `site/` por FTP a cada envio para a `main`. Usa a ação `SamKirkland/FTP-Deploy-Action`, fixada pelo commit da v4.4.0 porque recebe a senha.
 - **Fica inativo** até o usuário cadastrar no GitHub (Settings > Secrets and variables > Actions) os segredos `FTP_SERVIDOR`, `FTP_USUARIO` e `FTP_SENHA`. Nunca peça nem guarde a senha: é ele quem cadastra.
+- **`HOSTINGER_PASTA` é obrigatória** e não tem padrão.
+  - O envio falha se ela faltar, se não terminar com `/` ou se for a raiz de um domínio (qualquer caminho terminado em `public_html/`). A raiz poria a página do Murillo no lugar da página inicial do domínio.
+  - Com uma conta FTP só da pasta do subdomínio, use `./`.
+  - Com a conta FTP principal, use o caminho da pasta, por exemplo `public_html/seguranca-murillo/` ou `domains/oseuprofissional.com.br/public_html/seguranca-murillo/`.
 - Variáveis opcionais, com os padrões:
 
 | Variável | Padrão | Observação |
 |---|---|---|
-| `HOSTINGER_PASTA` | `public_html/` | em planos com vários domínios costuma ser `domains/<dominio>/public_html/` |
 | `HOSTINGER_PORTA` | `21` | |
 | `HOSTINGER_PROTOCOLO` | `ftps` | |
 | `HOSTINGER_SEGURANCA` | `loose` | |
@@ -134,7 +153,7 @@ O site vai para o servidor do usuário na Hostinger, com publicação automátic
   1. troque `site_url` pelo domínio;
   2. rode o build;
   3. envie.
-- O build gera `site/.htaccess`, com cache, compressão e cabeçalhos de segurança. Ele não sobe para o GitHub Pages, que ignora arquivos ocultos.
+- O build gera `site/.htaccess`, com cache, compressão, cabeçalhos de segurança e, quando há domínio próprio, o 301 para o endereço oficial. Ele não sobe para o GitHub Pages, que ignora arquivos ocultos.
 - O HTTPS obrigatório fica no painel da Hostinger (Forçar HTTPS), não no `.htaccess`.
 - `estilo.css` e `script.js` levam `?v=<impressão do conteúdo>` no `index.html`. Por isso o cache pode ser longo e as mudanças aparecem na hora.
 - Depois que a Hostinger estiver no ar, o usuário pode desligar o GitHub Pages ou mantê-lo. A cópia no github.io aponta o canonical para o domínio, então não atrapalha o Google.
@@ -180,9 +199,12 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 
 ## Pendências
 
-- Domínio próprio (opcional): hoje o site está no endereço do GitHub Pages. Se o usuário quiser um domínio, siga "Publicação (GitHub Pages)".
+- **Ligar a Hostinger em `seguranca-murillo.oseuprofissional.com.br`** (ver "Hostinger", em "Ordem para ligar"). Em 2026-12-11 ficou esperando o usuário criar o subdomínio, a conta FTP e os segredos.
+- Depois de publicado:
+  - Search Console (propriedade "Domínio") e Bing Webmaster;
+  - perfil no Google (Perfil de Empresa, como "atende na região", sem endereço), apontando para o subdomínio.
 - Opcional: curso de vigilante/CNV, anos de experiência e depoimentos reais, se ele tiver. Entram só com confirmação.
-- Depois de publicado: perfil no Google (Google Meu Negócio, como "atende na região", sem endereço) e Search Console/Bing Webmaster.
+- Opcional: se ele atende a Grande SP ou faz casamentos e festas de 15 anos. Entra no texto só com confirmação.
 
 ## Skills do projeto (`.claude/skills/`)
 
