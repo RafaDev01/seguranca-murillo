@@ -88,6 +88,31 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
   2. crie `site/CNAME` com o domínio (pelo build, para não ser apagado);
   3. configure o domínio em Settings > Pages.
 - Para conferir a publicação sem login: `https://api.github.com/repos/RafaDev01/seguranca-murillo/actions/runs`.
+- O GitHub Pages é uma **prévia pública** até o site ir para a Hostinger (decisão do usuário).
+
+### Hostinger (destino final)
+
+O site vai para o servidor do usuário na Hostinger, com publicação automática pelo GitHub (decisão do usuário).
+
+- `.github/workflows/hostinger.yml` envia a pasta `site/` por FTP a cada envio para a `main`. Usa a ação `SamKirkland/FTP-Deploy-Action`, fixada pelo commit da v4.4.0 porque recebe a senha.
+- **Fica inativo** até o usuário cadastrar no GitHub (Settings > Secrets and variables > Actions) os segredos `FTP_SERVIDOR`, `FTP_USUARIO` e `FTP_SENHA`. Nunca peça nem guarde a senha: é ele quem cadastra.
+- Variáveis opcionais, com os padrões:
+
+| Variável | Padrão | Observação |
+|---|---|---|
+| `HOSTINGER_PASTA` | `public_html/` | em planos com vários domínios costuma ser `domains/<dominio>/public_html/` |
+| `HOSTINGER_PORTA` | `21` | |
+| `HOSTINGER_PROTOCOLO` | `ftps` | |
+| `HOSTINGER_SEGURANCA` | `loose` | |
+
+- **Trava:** o envio falha de propósito se o canonical do `site/index.html` ainda apontar para `github.io`. Antes de ligar a Hostinger:
+  1. troque `site_url` pelo domínio;
+  2. rode o build;
+  3. envie.
+- O build gera `site/.htaccess`, com cache, compressão e cabeçalhos de segurança. Ele não sobe para o GitHub Pages, que ignora arquivos ocultos.
+- O HTTPS obrigatório fica no painel da Hostinger (Forçar HTTPS), não no `.htaccess`.
+- `estilo.css` e `script.js` levam `?v=<impressão do conteúdo>` no `index.html`. Por isso o cache pode ser longo e as mudanças aparecem na hora.
+- Depois que a Hostinger estiver no ar, o usuário pode desligar o GitHub Pages ou mantê-lo. A cópia no github.io aponta o canonical para o domínio, então não atrapalha o Google.
 
 ### Como gerar o site
 

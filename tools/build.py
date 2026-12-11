@@ -6,6 +6,7 @@ Uso (PowerShell):
 Lê src/dados.json, src/index.html, src/estilo.css, src/script.js e as fotos de
 assets/images (que não são alteradas). Tudo em site/ é gerado: não edite lá.
 """
+import hashlib
 import html
 import io
 import json
@@ -38,14 +39,60 @@ def escrever_previa(pagina):
     """Versão do index.html para a prévia no claude.ai: lá os arquivos de fonte não são
     publicados, então as mesmas fontes vêm do Google Fonts. O site real não usa isto."""
     previa = re.sub(r'<link rel="preload" href="fontes/[^>]+>\n', "", pagina)
-    previa = previa.replace(
-        '<link rel="stylesheet" href="css/estilo.css">',
-        '<link rel="stylesheet" href="css/estilo.css">\n'
-        "<!-- prévia: as fontes vêm do Google Fonts (no site real ficam na pasta fontes/) -->\n"
+    previa, n = re.subn(
+        r'(<link rel="stylesheet" href="css/estilo\.css[^"]*">)',
+        r"\1\n<!-- prévia: as fontes vêm do Google Fonts (no site real ficam na pasta fontes/) -->\n"
         f'<link rel="stylesheet" href="{GOOGLE_FONTS}">',
+        previa,
     )
+    if n != 1:
+        sys.exit("Não achei o link do estilo.css no index.html para montar a prévia.")
     PREVIA.parent.mkdir(exist_ok=True)
     escrever(PREVIA, previa)
+
+
+def versao(caminho):
+    """Impressão curta do conteúdo: muda quando o arquivo muda e força o navegador a baixar de novo."""
+    return hashlib.sha1(caminho.read_bytes()).hexdigest()[:10]
+
+
+HTACCESS = """# Gerado por tools/build.py para a Hostinger (Apache/LiteSpeed). Não edite em site/.
+# O HTTPS obrigatório fica no painel da Hostinger (Segurança > SSL > Forçar HTTPS).
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddCharset utf-8 .html .css .js .txt .xml .svg
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript text/plain application/xml image/svg+xml
+</IfModule>
+
+# css e js levam ?v=<impressão> no index.html, então podem ficar em cache por 1 ano.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+"""
 
 TERNO = (23, 27, 30)
 CAMISA = (243, 242, 238)
@@ -411,6 +458,8 @@ def main():
         "GALERIA_N": str(len(dados["galeria"])),
         "JSONLD": jsonld(dados, hero[-1][0]),
         "ANO": str(date.today().year),
+        "V_CSS": versao(SRC / "estilo.css"),
+        "V_JS": versao(SRC / "script.js"),
     }
     pagina = (SRC / "index.html").read_text(encoding="utf-8")
     for chave, valor in trocas.items():
@@ -426,6 +475,7 @@ def main():
     for f in (SRC / "fontes").glob("*.woff2"):
         shutil.copy2(f, SAIDA / "fontes" / f.name)
     shutil.copy2(SRC / "fontes" / "OFL.txt", SAIDA / "fontes" / "OFL.txt")
+    escrever(SAIDA / ".htaccess", HTACCESS)
 
     imagem_compartilhamento(dados)
     icones()

@@ -1,0 +1,69 @@
+# Envia a pasta site/ para a Hostinger por FTP a cada envio para a branch main.
+#
+# Fica inativo (passa sem enviar nada) até existirem estes segredos em
+# Settings > Secrets and variables > Actions > Secrets:
+#   FTP_SERVIDOR  servidor FTP da Hostinger (hPanel > Arquivos > Contas FTP)
+#   FTP_USUARIO   usuário FTP
+#   FTP_SENHA     senha FTP
+# Variáveis opcionais (aba Variables), se o padrão não servir:
+#   HOSTINGER_PASTA      pasta no servidor, terminando com /   (padrão: public_html/)
+#   HOSTINGER_PORTA      porta                                  (padrão: 21)
+#   HOSTINGER_PROTOCOLO  ftp, ftps ou ftps-legacy               (padrão: ftps)
+#   HOSTINGER_SEGURANCA  strict ou loose                        (padrão: loose)
+name: Publicar site na Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir se a Hostinger está configurada
+        id: conferir
+        env:
+          SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+        run: |
+          if [ -z "$SERVIDOR" ]; then
+            echo "A Hostinger ainda não foi configurada (falta o segredo FTP_SERVIDOR). Nada foi enviado."
+            echo "ativo=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ativo=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Baixar o repositório
+        if: steps.conferir.outputs.ativo == 'true'
+        uses: actions/checkout@v7
+
+      - name: Conferir o endereço do site
+        if: steps.conferir.outputs.ativo == 'true'
+        run: |
+          if grep -q 'rel="canonical" href="https://[^"]*github\.io' site/index.html; then
+            echo "::error::O site ainda aponta para o GitHub Pages. Troque site_url em src/dados.json pelo domínio da Hostinger, rode tools/build.py e envie de novo."
+            exit 1
+          fi
+
+      - name: Enviar a pasta site/ por FTP
+        if: steps.conferir.outputs.ativo == 'true'
+        # versão fixada pelo commit (v4.4.0), porque esta ação recebe a senha do FTP
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          port: ${{ vars.HOSTINGER_PORTA || 21 }}
+          protocol: ${{ vars.HOSTINGER_PROTOCOLO || 'ftps' }}
+          security: ${{ vars.HOSTINGER_SEGURANCA || 'loose' }}
+          local-dir: ./site/
+          server-dir: ${{ vars.HOSTINGER_PASTA || 'public_html/' }}
+          exclude: |
+            **/.gerado-pelo-build
