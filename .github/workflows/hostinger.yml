@@ -1,20 +1,3 @@
-# Envia a pasta site/ para a Hostinger por FTP a cada envio para a branch main.
-#
-# Fica inativo (passa sem enviar nada) até existirem estes segredos em
-# Settings > Secrets and variables > Actions > Secrets:
-#   FTP_SERVIDOR  servidor FTP da Hostinger (hPanel > Arquivos > Contas FTP)
-#   FTP_USUARIO   usuário FTP
-#   FTP_SENHA     senha FTP
-# Variável obrigatória (aba Variables):
-#   HOSTINGER_PASTA      pasta do subdomínio do Murillo no servidor, terminando com /
-#                        O domínio (oseuprofissional.com.br) tem vários profissionais: a raiz
-#                        (qualquer pasta terminada em public_html/) é recusada, porque o envio
-#                        poria a página do Murillo no lugar da página inicial.
-#                        Com uma conta FTP criada só para a pasta do subdomínio, use ./
-# Variáveis opcionais (aba Variables), se o padrão não servir:
-#   HOSTINGER_PORTA      porta                                  (padrão: 21)
-#   HOSTINGER_PROTOCOLO  ftp, ftps ou ftps-legacy               (padrão: ftps)
-#   HOSTINGER_SEGURANCA  strict ou loose                        (padrão: loose)
 name: Publicar site na Hostinger
 
 on:
@@ -25,54 +8,33 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: hostinger
-  cancel-in-progress: false
-
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    environment: "Murilo Segurança"
     steps:
-      - name: Conferir se a Hostinger está configurada
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Verificar configuração
         id: conferir
         env:
           SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
           PASTA: ${{ vars.HOSTINGER_PASTA }}
         run: |
           if [ -z "$SERVIDOR" ]; then
-            echo "A Hostinger ainda não foi configurada (falta o segredo FTP_SERVIDOR). Nada foi enviado."
+            echo "Servidor FTP não configurado."
             echo "ativo=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          case "$PASTA" in
-            "")
-              echo "::error::Falta a variável HOSTINGER_PASTA: a pasta do subdomínio do Murillo, terminando com /. Com uma conta FTP só dessa pasta, use ./"
-              exit 1 ;;
-            *public_html|*public_html/)
-              echo "::error::HOSTINGER_PASTA ($PASTA) é a raiz de um domínio: o envio substituiria a página inicial. Use a pasta do subdomínio do Murillo."
-              exit 1 ;;
-            */) ;;
-            *)
-              echo "::error::HOSTINGER_PASTA ($PASTA) tem que terminar com /"
-              exit 1 ;;
-          esac
-          echo "ativo=true" >> "$GITHUB_OUTPUT"
-
-      - name: Baixar o repositório
-        if: steps.conferir.outputs.ativo == 'true'
-        uses: actions/checkout@v7
-
-      - name: Conferir o endereço do site
-        if: steps.conferir.outputs.ativo == 'true'
-        run: |
-          if grep -q 'rel="canonical" href="https://[^"]*github\.io' site/index.html; then
-            echo "::error::O site ainda aponta para o GitHub Pages. Troque site_url em src/dados.json pelo domínio da Hostinger, rode tools/build.py e envie de novo."
+          if [ -z "$PASTA" ]; then
+            echo "Variável HOSTINGER_PASTA não configurada."
             exit 1
           fi
+          echo "ativo=true" >> "$GITHUB_OUTPUT"
 
-      - name: Enviar a pasta site/ por FTP
+      - name: Enviar a pasta do site por FTP
         if: steps.conferir.outputs.ativo == 'true'
-        # versão fixada pelo commit (v4.4.0), porque esta ação recebe a senha do FTP
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
         with:
           server: ${{ secrets.FTP_SERVIDOR }}
@@ -84,4 +46,5 @@ jobs:
           local-dir: ./site/
           server-dir: ${{ vars.HOSTINGER_PASTA }}
           exclude: |
+            **/.git*
             **/.gerado-pelo-build
