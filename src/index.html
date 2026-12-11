@@ -35,6 +35,7 @@
   <symbol id="i-fechar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-ant" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-prox" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6Z"/></symbol>
 </svg>
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -126,6 +127,7 @@
         </div>
       </div>
 {{FAMOSOS}}
+{{VIDEOS}}
     </div>
   </section>
 
@@ -257,6 +259,7 @@
 <dialog class="visor" id="visor" aria-label="Foto ampliada">
   <figure class="visor-quadro">
     <img id="visor-img" alt="">
+    <video id="visor-video" controls playsinline preload="none" hidden></video>
   </figure>
   <p class="visor-contagem" id="visor-contagem"></p>
   <button class="visor-btn visor-fechar" id="visor-fechar" type="button" aria-label="Fechar foto"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>

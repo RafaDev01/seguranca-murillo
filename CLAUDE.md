@@ -2,11 +2,11 @@
 
 Landing page que apresenta o trabalho do **Murillo** (com dois L) como **segurança pessoal, segurança de artistas e segurança de eventos de alto padrão**. O objetivo da página é passar confiança e gerar pedidos de orçamento pelo WhatsApp. A pasta se chama `Murilo` por engano, mas o nome certo dele, em todo o site, é **Murillo**.
 
-**Situação (2026-12-10):** o site está pronto em `site/`, já com os 6 famosos. Fica em dois lugares:
+**Situação (2026-12-11):** o site está pronto em `site/`, já com os 6 famosos e 3 vídeos. Fica em dois lugares:
 - no GitHub Pages, em `https://rafadev01.github.io/seguranca-murillo/`, publicado automaticamente a cada envio para a `main`;
 - numa prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`).
 
-Faltam os vídeos dos famosos e a confirmação do sobrenome (ver "Pendências").
+Faltam a confirmação do sobrenome e da grafia de alguns nomes (ver "Pendências").
 
 ## Conteúdo (fonte: `assets/curriculo.txt`)
 
@@ -59,10 +59,23 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 - A lista fica em `famosos` no `src/dados.json`: nome, descrição, foto, foco, zoom e texto alternativo. O build também cita os nomes na resposta "Você já trabalhou com artistas e famosos?" e no `llms.txt`.
 - Com a lista vazia, a seção volta a mostrar espaços de prévia. Nunca publique o site real assim.
 - Não invente nomes. Não identifique famosos pelo rosto nas fotos: só o usuário diz quem é quem. Os famosos de uma foto nunca se repetem na galeria.
-- **Vídeos:** o usuário vai mandar vídeos com alguns famosos. Quando chegarem:
-  - converter para MP4 (H.264) leve, com capa (poster);
-  - tocar só quando a pessoa tocar, sem som automático;
-  - colocar junto do cartão do famoso ou numa área de vídeos.
+- **Vídeos (no ar desde 2026-12-11):** bloco "Em vídeo" na faixa bordô, logo depois dos cartões:
+
+| Nome no site | Descrição | Arquivo original (`assets/videos`) | Tratamento |
+|---|---|---|---|
+| Paula Teodoro | Advogada | `advogada_paula_teodoro.mp4` | |
+| Anderson Prudente | Cerimonialista | `cerimonialista_Anderson_prudente.mp4` | final cortado (logo do Instagram) |
+| DJ Jottaa | (sem descrição) | `DJ_JOTTAA.mp4` | @ do Instagram do Murillo borrado |
+
+  - Na tela aparecem 3 capas em pé, com botão play e duração. Tocando na capa, o vídeo abre no visor e já começa a tocar. Ele pausa e para de baixar ao fechar ou ao trocar de vídeo.
+  - As setas do visor passam só entre os vídeos. Em cima do vídeo, o arrastar e as setas do teclado ficam com a barra do próprio vídeo.
+  - Os @ que aparecem nos vídeos do Anderson e da Paula são deles mesmos, os autores dos vídeos. O @ do Murillo nunca aparece.
+  - Para incluir um vídeo novo:
+    1. ponha o original em `assets/videos`;
+    2. cadastre em `videos` no `src/dados.json`;
+    3. rode `tools/videos.py`, que comprime para MP4 H.264 em `src/videos/` e gera a capa;
+    4. rode `tools/build.py`.
+  - O FFmpeg vem do `pip install imageio-ffmpeg`. `assets/videos/` fica fora do GitHub, pelo `.gitignore`.
 
 ## Estrutura
 
@@ -92,7 +105,7 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 - `.github/workflows/pages.yml` publica a pasta `site/` a cada envio para a `main`. Ele não roda o build: **rode `tools/build.py` antes de fazer o commit**.
 - O GitHub precisa estar com Settings > Pages > Source = "GitHub Actions". O usuário fez essa configuração em 2026-12-10.
 - **Não use "Deploy from a branch":** nesse modo o GitHub publica a raiz do repositório (aparece o README no lugar do site) por cima do workflow. Isso já aconteceu uma vez.
-- Para saber se o site certo está no ar, abra o endereço e confira o título: tem que ser "Segurança pessoal e de eventos em São Paulo | Murillo".
+- Para saber se o site certo está no ar, abra o endereço e confira o título: tem que ser "Segurança Murillo | Segurança pessoal e de eventos em SP".
 - Endereço: `https://rafadev01.github.io/seguranca-murillo/`, que está em `site_url` no `src/dados.json`. Por isso o build gera canonical, `og:url`, a imagem de compartilhamento com endereço completo e o sitemap.
 - Se um dia houver domínio próprio:
   1. troque `site_url` e rode o build;
@@ -136,7 +149,8 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 ### Como atualizar a prévia no claude.ai
 
 1. Rode o build.
-2. `publish_files` no slug acima, com `mode: "replace"` (remove imagens antigas que saíram do site), `index.html` vindo de `previa/index.html` e os demais arquivos de `site/` (css, js, img, ícones, og.jpg, robots.txt, llms.txt). **Não envie `site/fontes/`**: são binários que não dá para revisar antes de publicar.
+2. `publish_files` no slug acima, com `mode: "replace"` (remove imagens antigas que saíram do site), `index.html` vindo de `previa/index.html` e os demais arquivos de `site/` (css, js, img, ícones, og.jpg, robots.txt, llms.txt). **Não envie `site/fontes/` nem os `.mp4` de `site/video/`**: são binários que não dá para revisar antes de publicar. As capas dos vídeos (`site/video/*-capa.webp`) vão.
+   - Na prévia, a capa aparece, mas o vídeo não toca: ela só aceita vídeos enviados junto e bloqueia os de outro endereço. Os vídeos tocam no GitHub Pages.
 3. Na prévia, o `<title>` vira o título do artefato ("Site do Murillo"). O site real mantém o título de SEO.
 
 ## Decisões de design (frontend-design)
@@ -151,7 +165,7 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
   - elenco de artistas: 6 fotos;
   - galeria: 17 fotos (12 visíveis no celular e um botão "Ver todas"). O grid fecha sem buracos com 2 e 4 colunas. Para manter isso, o número de fotos em pé mais 2 vezes o de fotos largas tem que dar par.
 - **Fotos deixadas de fora:** a `WhatsApp Image 2026-11-30 at 23.50.06.webp` é um **documento pessoal** e nunca deve ir para o site nem para o GitHub. `28.webp` e `29.webp` mostram uniforme e marca de outra empresa (ONET). As demais ficaram de fora por serem repetidas ou casuais.
-- **Ordem da página:** abertura → sobre/como trabalho → serviços → artistas (bordô) → galeria → perguntas → orçamento (formulário que monta a mensagem do WhatsApp) → rodapé. Depois da seção de artistas há um convite ("Quer esse cuidado no seu evento?") com botão do WhatsApp.
+- **Ordem da página:** abertura → sobre/como trabalho → serviços → artistas (bordô, com os cartões e os vídeos) → galeria → perguntas → orçamento (formulário que monta a mensagem do WhatsApp) → rodapé. Depois da seção de artistas há um convite ("Quer esse cuidado no seu evento?") com botão do WhatsApp.
 - **Botão flutuante do WhatsApp** (pedido do usuário), redondo, no canto inferior direito, no celular e no computador:
   - aparece só depois que o botão da abertura sai da tela e some na área do formulário;
   - usa verde `#1a9e4c`, um pouco mais escuro que o oficial, para o ícone branco ter contraste de 3,5:1;
@@ -159,22 +173,6 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 
 ## Pendências
 
-- **Vídeos (em andamento, 2026-12-10).** Nada disso foi enviado ao GitHub ainda.
-  - Já feito:
-    - FFmpeg instalado via `pip install imageio-ffmpeg`, com autorização do usuário.
-    - `tools/videos.py` comprime os vídeos de `assets/videos` para `src/videos/` (11,9 MB viraram 5,0 MB), borra o @ do Instagram do Murillo no vídeo do DJ, corta o final com o logo do Instagram no do Anderson e gera as capas.
-    - Lista `videos` cadastrada em `src/dados.json`.
-    - No `tools/build.py`: `bloco_videos`, VideoObject no JSON-LD, cópia para `site/video/` e mp4 no `.htaccess`.
-    - `assets/videos/` está no `.gitignore`.
-  - Falta:
-    1. pôr `{{VIDEOS}}` logo depois de `{{FAMOSOS}}` em `src/index.html`;
-    2. criar o símbolo `#i-play` no sprite;
-    3. criar o `<video id="visor-video" controls playsinline preload="none" hidden>` no visor;
-    4. estilos `.videos-bloco` / `.videos` (3 colunas de capas 9:16 na faixa bordô, botão play e duração) e o vídeo no visor;
-    5. em `script.js`, incluir o grupo `lista-videos` e tocar o vídeo no visor quando `data-tipo="video"`. Pausar ao fechar, e as setas e o arrastar não podem atrapalhar a barra do vídeo;
-    6. testar, fazer o commit, enviar e republicar a prévia.
-
-- Vídeos com alguns famosos (o usuário vai mandar; ver "Pessoas famosas atendidas").
 - Confirmar a grafia exibida de "Jotape", "Papi Coisa Linda" e "Big Mike".
 - Confirmar se "Afonso" é o sobrenome.
 - Domínio próprio (opcional): hoje o site está no endereço do GitHub Pages. Se o usuário quiser um domínio, siga "Publicação (GitHub Pages)".

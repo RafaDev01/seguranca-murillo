@@ -26,7 +26,7 @@
 <link rel="preload" href="fontes/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" imagesrcset="img/murillo-seguranca-retrato-estudio-640.webp 640w, img/murillo-seguranca-retrato-estudio-960.webp 960w, img/murillo-seguranca-retrato-estudio-1365.webp 1365w" imagesizes="(min-width: 900px) 62vw, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/estilo.css?v=877a3b8368">
+<link rel="stylesheet" href="css/estilo.css?v=aa59ac0c4c">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -115,6 +115,36 @@
    "url": "https://rafadev01.github.io/seguranca-murillo/"
   },
   {
+   "@type": "VideoObject",
+   "name": "Murillo com Paula Teodoro",
+   "description": "Murillo acompanha a advogada Paula Teodoro no palco do RM Summit São Paulo",
+   "thumbnailUrl": "https://rafadev01.github.io/seguranca-murillo/video/murillo-com-paula-teodoro-capa.webp",
+   "contentUrl": "https://rafadev01.github.io/seguranca-murillo/video/murillo-com-paula-teodoro.mp4",
+   "uploadDate": "2026-12-10",
+   "duration": "PT19S",
+   "inLanguage": "pt-BR"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Murillo com Anderson Prudente",
+   "description": "Murillo recebe e cumprimenta convidados em um evento, em vídeo do cerimonialista Anderson Prudente",
+   "thumbnailUrl": "https://rafadev01.github.io/seguranca-murillo/video/murillo-com-anderson-prudente-capa.webp",
+   "contentUrl": "https://rafadev01.github.io/seguranca-murillo/video/murillo-com-anderson-prudente.mp4",
+   "uploadDate": "2026-12-10",
+   "duration": "PT22S",
+   "inLanguage": "pt-BR"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Murillo com DJ Jottaa",
+   "description": "DJ Jottaa grava um vídeo sorrindo ao lado do Murillo em um evento",
+   "thumbnailUrl": "https://rafadev01.github.io/seguranca-murillo/video/murillo-com-dj-jottaa-capa.webp",
+   "contentUrl": "https://rafadev01.github.io/seguranca-murillo/video/murillo-com-dj-jottaa.mp4",
+   "uploadDate": "2026-12-10",
+   "duration": "PT13S",
+   "inLanguage": "pt-BR"
+  },
+  {
    "@type": "WebSite",
    "@id": "https://rafadev01.github.io/seguranca-murillo/#site",
    "url": "https://rafadev01.github.io/seguranca-murillo/",
@@ -133,6 +163,7 @@
   <symbol id="i-fechar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-ant" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-prox" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6Z"/></symbol>
 </svg>
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -231,6 +262,15 @@
         <li><figure><a href="img/murillo-com-jotape-grande.webp" data-w="900" data-h="1600"><img src="img/murillo-com-jotape-480.webp" srcset="img/murillo-com-jotape-480.webp 480w, img/murillo-com-jotape-692.webp 692w" sizes="(min-width: 1100px) 400px, (min-width: 700px) 31vw, 47vw" width="480" height="600" alt="Murillo de terno ao lado do rapper Jotape" loading="lazy" decoding="async"></a><figcaption><strong class="artista">Jotape</strong><span class="papel">Rapper</span></figcaption></figure></li>
         <li><figure><a href="img/murillo-com-big-mike-grande.webp" data-w="900" data-h="1600"><img src="img/murillo-com-big-mike-480.webp" srcset="img/murillo-com-big-mike-480.webp 480w, img/murillo-com-big-mike-800.webp 800w" sizes="(min-width: 1100px) 400px, (min-width: 700px) 31vw, 47vw" width="480" height="600" alt="Murillo de terno ao lado do rapper Big Mike" loading="lazy" decoding="async"></a><figcaption><strong class="artista">Big Mike</strong><span class="papel">Rapper</span></figcaption></figure></li>
       </ul>
+      <div class="videos-bloco">
+        <h3>Em vídeo</h3>
+        <p>Momentos de trabalho, gravados por quem estava lá.</p>
+        <ul class="videos" id="lista-videos">
+          <li><a class="video-item" href="video/murillo-com-paula-teodoro.mp4" data-tipo="video" data-poster="video/murillo-com-paula-teodoro-capa.webp" data-w="478" data-h="850" aria-label="Assistir ao vídeo com Paula Teodoro, advogada (19 segundos)"><img src="video/murillo-com-paula-teodoro-capa.webp" width="478" height="850" alt="Murillo acompanha a advogada Paula Teodoro no palco do RM Summit São Paulo" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="duracao" aria-hidden="true">0:19</span></a><p class="video-nome"><strong class="artista">Paula Teodoro</strong><span class="papel">Advogada</span></p></li>
+          <li><a class="video-item" href="video/murillo-com-anderson-prudente.mp4" data-tipo="video" data-poster="video/murillo-com-anderson-prudente-capa.webp" data-w="478" data-h="850" aria-label="Assistir ao vídeo com Anderson Prudente, cerimonialista (22 segundos)"><img src="video/murillo-com-anderson-prudente-capa.webp" width="478" height="850" alt="Murillo recebe e cumprimenta convidados em um evento, em vídeo do cerimonialista Anderson Prudente" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="duracao" aria-hidden="true">0:22</span></a><p class="video-nome"><strong class="artista">Anderson Prudente</strong><span class="papel">Cerimonialista</span></p></li>
+          <li><a class="video-item" href="video/murillo-com-dj-jottaa.mp4" data-tipo="video" data-poster="video/murillo-com-dj-jottaa-capa.webp" data-w="478" data-h="850" aria-label="Assistir ao vídeo com DJ Jottaa (13 segundos)"><img src="video/murillo-com-dj-jottaa-capa.webp" width="478" height="850" alt="DJ Jottaa grava um vídeo sorrindo ao lado do Murillo em um evento" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="duracao" aria-hidden="true">0:13</span></a><p class="video-nome"><strong class="artista">DJ Jottaa</strong></p></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -378,6 +418,7 @@
 <dialog class="visor" id="visor" aria-label="Foto ampliada">
   <figure class="visor-quadro">
     <img id="visor-img" alt="">
+    <video id="visor-video" controls playsinline preload="none" hidden></video>
   </figure>
   <p class="visor-contagem" id="visor-contagem"></p>
   <button class="visor-btn visor-fechar" id="visor-fechar" type="button" aria-label="Fechar foto"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
@@ -385,6 +426,6 @@
   <button class="visor-btn visor-prox" id="visor-prox" type="button" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#i-prox"/></svg></button>
 </dialog>
 
-<script src="js/script.js?v=c1a25ad8c3"></script>
+<script src="js/script.js?v=870df5b9b4"></script>
 </body>
 </html>

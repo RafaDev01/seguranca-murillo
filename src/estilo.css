@@ -108,6 +108,21 @@ ul,dl{margin:0}
 .elenco figcaption{margin-top:14px}
 .artista{display:block;font:800 clamp(26px,3.4vw,34px)/1.02 var(--cond);letter-spacing:-.005em;text-wrap:balance}
 .papel{display:block;margin-top:6px;font-size:15px;line-height:1.35;color:var(--rosado)}
+/* vídeos: capas em pé que abrem no visor; nada toca sem a pessoa tocar */
+.videos-bloco{order:2;margin:0 0 44px;padding-top:28px;border-top:1px solid rgba(243,242,238,.22)}
+.videos-bloco h3{font-size:clamp(30px,3.4vw,40px)}
+.videos-bloco>p{margin:10px 0 0;color:var(--rosado)}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px;margin-top:24px;padding:0;list-style:none}
+.video-item{position:relative;display:block;overflow:hidden;border-radius:4px;background:#55101d;text-decoration:none}
+.video-item img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.video-item:hover img{opacity:.9}
+.play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:52px;height:52px;margin:-26px 0 0 -26px;border:1px solid rgba(243,242,238,.55);border-radius:50%;background:rgba(23,27,30,.62);color:var(--camisa);transition:background-color .15s,color .15s}
+.play svg{width:24px;height:24px;margin-left:3px}
+.video-item:hover .play{background:var(--camisa);color:var(--terno)}
+.duracao{position:absolute;right:6px;bottom:6px;padding:1px 7px;border-radius:3px;background:rgba(12,14,16,.75);font-size:13px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
+.video-nome{margin:12px 0 0}
+.video-nome .artista{font-size:clamp(21px,2.6vw,28px)}
+.video-nome .papel{font-size:14px}
 
 /* fotos */
 .fotos .caixa{container-type:inline-size}
@@ -197,6 +212,9 @@ ul,dl{margin:0}
 .visor::backdrop{background:rgba(0,0,0,.75)}
 .visor-quadro{display:grid;place-items:center;min-height:0;margin:0;padding:72px 16px 8px}
 .visor-quadro img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 160px);border-radius:2px;object-fit:contain}
+/* --r = largura/altura do vídeo (vem do script): o quadro já nasce do tamanho certo, sem pular ao carregar */
+.visor-quadro video{display:block;width:min(100%,calc((100dvh - 160px) * var(--r,.5625)));height:auto;aspect-ratio:var(--r,.5625);border-radius:2px;background:#000}
+.visor-quadro [hidden]{display:none}
 .visor-contagem{margin:0;padding:16px 16px max(24px,env(safe-area-inset-bottom));text-align:center;font-size:15px;color:var(--nevoa)}
 .visor-btn{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(243,242,238,.32);border-radius:50%;background:rgba(23,27,30,.72);color:var(--camisa);cursor:pointer;touch-action:manipulation}
 .visor-btn:hover{background:#2c3439}
@@ -220,6 +238,9 @@ ul,dl{margin:0}
   .lineup{flex-direction:row;align-items:center}
   .lineup li:not(:last-child)::after{content:"";width:.15em;height:.15em;margin:0 .36em;border-radius:50%;background:rgba(243,242,238,.5)}
   .elenco{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}
+  .videos{gap:32px 24px}
+  .play{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .play svg{width:28px;height:28px}
   .lista-servicos{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
   .faq{grid-template-columns:repeat(2,minmax(0,1fr))}
   .visor-ant,.visor-prox{top:50%;bottom:auto;transform:translateY(-50%)}
@@ -258,6 +279,8 @@ ul,dl{margin:0}
   .artistas .caixa:has(.elenco) .artistas-rodape{flex-direction:column;align-items:flex-start;margin-top:32px}
   .artistas .caixa:has(.elenco) .elenco{grid-column:2;margin:0}
   .artistas .caixa:has(.elenco) .lineup{grid-column:2;margin-top:40px}
+  .artistas .caixa:has(.videos-bloco) .artistas-lado{grid-row:span 2}
+  .artistas .caixa:has(.elenco) .videos-bloco{grid-column:2;margin:64px 0 0}
   .servicos .caixa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:start;gap:64px}
   .lista-servicos{margin-top:8px}
   .faq{grid-template-columns:repeat(3,minmax(0,1fr))}

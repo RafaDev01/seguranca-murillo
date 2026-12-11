@@ -76,12 +76,16 @@
     });
   }
 
-  /* ---------- Visor de fotos ---------- */
+  /* ---------- Visor de fotos e vídeos ---------- */
   const visor = document.getElementById('visor');
   const visorImg = document.getElementById('visor-img');
+  const visorVideo = document.getElementById('visor-video');
   const contagem = document.getElementById('visor-contagem');
-  // cada grupo (galeria, elenco de artistas) navega só entre as próprias fotos
-  const grupos = ['grade', 'elenco']
+  const fechar = document.getElementById('visor-fechar');
+  const ant = document.getElementById('visor-ant');
+  const prox = document.getElementById('visor-prox');
+  // cada grupo (galeria, elenco de artistas, vídeos) navega só entre os próprios itens
+  const grupos = ['grade', 'elenco', 'lista-videos']
     .map((id) => document.getElementById(id))
     .filter(Boolean)
     .map((g) => Array.from(g.querySelectorAll('a')))
@@ -90,20 +94,52 @@
   let atual = 0;
   let quemAbriu = null;
 
+  const ehVideo = (a) => a.dataset.tipo === 'video';
+
+  const pararVideo = () => {
+    if (!visorVideo || !visorVideo.getAttribute('src')) return;
+    visorVideo.pause();
+    visorVideo.removeAttribute('src');
+    visorVideo.load(); // interrompe o download
+  };
+
   const mostrar = (i) => {
     atual = (i + links.length) % links.length;
     const a = links[atual];
     const miniatura = a.querySelector('img');
-    visorImg.src = a.getAttribute('href');
-    visorImg.width = Number(a.dataset.w) || 0;
-    visorImg.height = Number(a.dataset.h) || 0;
-    visorImg.alt = miniatura ? miniatura.alt : '';
-    contagem.textContent = `Foto ${atual + 1} de ${links.length}`;
-    // pré-carrega as vizinhas
+    const video = ehVideo(a) && visorVideo;
+    const w = Number(a.dataset.w) || 0;
+    const h = Number(a.dataset.h) || 0;
+    pararVideo();
+    visorImg.hidden = !!video;
+    if (visorVideo) visorVideo.hidden = !video;
+    if (video) {
+      visorImg.removeAttribute('src');
+      visorVideo.poster = a.dataset.poster || '';
+      if (w && h) visorVideo.style.setProperty('--r', String(w / h));
+      else visorVideo.style.removeProperty('--r');
+      visorVideo.setAttribute('aria-label', a.getAttribute('aria-label') || '');
+      visorVideo.src = a.getAttribute('href');
+      // a pessoa tocou no vídeo para assistir: começa a tocar; se o navegador barrar, fica o botão play
+      const p = visorVideo.play();
+      if (p) p.catch(() => {});
+    } else {
+      visorImg.src = a.getAttribute('href');
+      visorImg.width = w;
+      visorImg.height = h;
+      visorImg.alt = miniatura ? miniatura.alt : '';
+    }
+    const nome = video ? 'Vídeo' : 'Foto';
+    visor.setAttribute('aria-label', video ? 'Vídeo' : 'Foto ampliada');
+    fechar.setAttribute('aria-label', `Fechar ${nome.toLowerCase()}`);
+    ant.setAttribute('aria-label', video ? 'Vídeo anterior' : 'Foto anterior');
+    prox.setAttribute('aria-label', video ? 'Próximo vídeo' : 'Próxima foto');
+    contagem.textContent = `${nome} ${atual + 1} de ${links.length}`;
+    // pré-carrega as vizinhas (dos vídeos, só a capa)
     for (const d of [1, -1]) {
       const viz = links[(atual + d + links.length) % links.length];
       const pre = new Image();
-      pre.src = viz.getAttribute('href');
+      pre.src = ehVideo(viz) ? viz.dataset.poster : viz.getAttribute('href');
     }
   };
 
@@ -117,20 +153,25 @@
           quemAbriu = a;
           mostrar(i);
           visor.showModal();
+          fechar.focus(); // e não o vídeo: assim as setas do teclado trocam de item
         });
       });
     });
-    document.getElementById('visor-fechar').addEventListener('click', () => visor.close());
-    document.getElementById('visor-ant').addEventListener('click', () => mostrar(atual - 1));
-    document.getElementById('visor-prox').addEventListener('click', () => mostrar(atual + 1));
+    fechar.addEventListener('click', () => visor.close());
+    ant.addEventListener('click', () => mostrar(atual - 1));
+    prox.addEventListener('click', () => mostrar(atual + 1));
     visor.addEventListener('keydown', (e) => {
+      if (e.target === visorVideo) return; // no vídeo, as setas avançam e voltam o próprio vídeo
       if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(atual - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(atual + 1); }
     });
-    // arrastar para o lado troca de foto
+    // arrastar para o lado troca de foto (em cima do vídeo não, para não brigar com a barra dele)
     let x0 = null;
     let arrastou = false;
-    visor.addEventListener('pointerdown', (e) => { arrastou = false; if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    visor.addEventListener('pointerdown', (e) => {
+      arrastou = false;
+      x0 = e.pointerType !== 'mouse' && e.target !== visorVideo ? e.clientX : null;
+    });
     visor.addEventListener('pointerup', (e) => {
       if (x0 === null) return;
       const dx = e.clientX - x0;
@@ -143,6 +184,7 @@
       if (e.target === visor || e.target.classList.contains('visor-quadro')) visor.close();
     });
     visor.addEventListener('close', () => {
+      pararVideo();
       visorImg.removeAttribute('src');
       if (quemAbriu) quemAbriu.focus();
     });
