@@ -17,11 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  empacotar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.publicacao.outputs.page_url }}
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v7
@@ -34,6 +31,16 @@ jobs:
         with:
           path: site
 
+  # Em outro job de propósito: no mesmo job, a publicação rodava 1 segundo depois do
+  # empacotamento e às vezes o GitHub ainda não enxergava o pacote
+  # ("No artifacts named github-pages were found"). Aconteceu em 2026-12-11.
+  publicar:
+    needs: empacotar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
       - name: Publicar
         id: publicacao
         uses: actions/deploy-pages@v5
