@@ -82,6 +82,8 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 
 - `.github/workflows/pages.yml` publica a pasta `site/` a cada envio para a `main`. Ele não roda o build: **rode `tools/build.py` antes de fazer o commit**.
 - O GitHub precisa estar com Settings > Pages > Source = "GitHub Actions". O usuário fez essa configuração em 2026-12-10.
+- **Não use "Deploy from a branch":** nesse modo o GitHub publica a raiz do repositório (aparece o README no lugar do site) por cima do workflow. Isso já aconteceu uma vez.
+- Para saber se o site certo está no ar, abra o endereço e confira o título: tem que ser "Segurança pessoal e de eventos em São Paulo | Murillo".
 - Endereço: `https://rafadev01.github.io/seguranca-murillo/`, que está em `site_url` no `src/dados.json`. Por isso o build gera canonical, `og:url`, a imagem de compartilhamento com endereço completo e o sitemap.
 - Se um dia houver domínio próprio:
   1. troque `site_url` e rode o build;
