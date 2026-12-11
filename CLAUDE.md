@@ -1,0 +1,150 @@
+# Projeto Murillo
+
+Landing page que apresenta o trabalho do **Murillo** (com dois L) como **segurança pessoal, segurança de artistas e segurança de eventos de alto padrão**. O objetivo da página é passar confiança e gerar pedidos de orçamento pelo WhatsApp. A pasta se chama `Murilo` por engano, mas o nome certo dele, em todo o site, é **Murillo**.
+
+**Situação (2026-12-10):** o site está pronto em `site/` e publicado como prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`), já com os 6 famosos. Faltam os vídeos dos famosos, a confirmação do sobrenome e a hospedagem (ver "Pendências").
+
+## Conteúdo (fonte: `assets/curriculo.txt`)
+
+O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: não invente experiências, clientes, certificações, números ou depoimentos. Se faltar algo, pergunte.
+
+- **Posicionamento:** Segurança Pessoal | Segurança de Artistas | Eventos de Alto Padrão
+- **Slogan dele:** "Segurança com postura, presença e profissionalismo." (usado como assinatura na seção "sobre")
+- **Sobre:** experiência em eventos de alto padrão, shows, camarins, bastidores e acompanhamento de artistas e personalidades; segurança pessoal, proteção e acompanhamento, com discrição, atenção aos detalhes e postura profissional.
+- **Motorista:** tem CNH e faz deslocamentos e acompanhamento de clientes.
+- **Serviços:** festas particulares, eventos corporativos, shows, camarotes, camarins, artistas e segurança pessoal.
+- Nenhuma credencial entra sem confirmação ("vigilante", "credenciado", "curso de formação", CNV da Polícia Federal, "armado"), porque o currículo não cita nenhuma.
+
+### Contato (já no site, via `src/dados.json`)
+
+| Campo | Valor |
+|---|---|
+| Nome | Murillo (sobrenome a confirmar) |
+| WhatsApp | (11) 94511-9373 → `https://wa.me/5511945119373` |
+| E-mail | murillo5225@hotmail.com.br (no currículo está `.bR`; use esta versão) |
+| Cidade | São Paulo - SP (sem endereço de rua: segurança não divulga endereço) |
+
+- **Sem Instagram:** o cliente não tem Instagram profissional. Não use Instagram no site: nem link, nem menção, nem `sameAs` no JSON-LD. O @ que aparece no `curriculo.txt` é pessoal. O contato é só WhatsApp e e-mail.
+
+### Pessoas famosas atendidas
+
+- Seção "Artistas e personalidades que já acompanhei", numa faixa bordô: um elenco de cartões com foto do Murillo com a pessoa, nome e descrição. **O Murillo autorizou citar os nomes.**
+- Os nomes vieram do usuário, que renomeou as fotos em `assets/images` com o nome do famoso:
+
+| Nome no site | Descrição | Foto do cartão | Outras fotos (na galeria) |
+|---|---|---|---|
+| Yuri Alberto | Jogador de futebol | `17_Jogador_de_futebol_Yuri_Alberto.webp` | |
+| Pablo Marçal | Empresário e influenciador digital | `10_Empresario_e_influenciador_digital_Pablo_Marçal.webp` | |
+| Geraldo Rufino | Empresário e palestrante motivacional | `20_..._Geraldo_Rufino.webp` | `18_...` (abraço), `19_...` (cumprimento) |
+| Papi Coisa Linda | Integrante da CazéTV | `2_Integrante_da_caze_tv_PAPI_COISA_LINDA.webp` | |
+| Jotape | Rapper | `1_Rapper_JOTAPE.webp` | |
+| Big Mike | Rapper | `27_Rapper_Big_mike.webp` | |
+
+- Nos nomes de arquivo do Geraldo Rufino há um espaço antes de `_Geraldo` ("motivacional _Geraldo"). Use o nome exato.
+- `17_...Yuri_Alberto.webp` tem o mesmo conteúdo de `36.webp`, e `20_...Geraldo_Rufino.webp` o mesmo de `37.webp`: são cópias idênticas.
+- A grafia exibida foi normalizada para "Jotape", "Papi Coisa Linda" e "Big Mike", porque nos arquivos estava em maiúsculas. Se o usuário corrigir, ajuste em `src/dados.json`.
+- A lista fica em `famosos` no `src/dados.json`: nome, descrição, foto, foco, zoom e texto alternativo. O build também cita os nomes na resposta "Você já trabalhou com artistas e famosos?" e no `llms.txt`.
+- Com a lista vazia, a seção volta a mostrar espaços de prévia. Nunca publique o site real assim.
+- Não invente nomes. Não identifique famosos pelo rosto nas fotos: só o usuário diz quem é quem. Os famosos de uma foto nunca se repetem na galeria.
+- **Vídeos:** o usuário vai mandar vídeos com alguns famosos. Quando chegarem:
+  - converter para MP4 (H.264) leve, com capa (poster);
+  - tocar só quando a pessoa tocar, sem som automático;
+  - colocar junto do cartão do famoso ou numa área de vídeos.
+
+## Estrutura
+
+- `assets/curriculo.txt`: currículo, base dos textos. `assets/images/`: 40 fotos originais do projeto (WebP). **Não altere nada em `assets/`.**
+  - Os originais em JPEG/HEIC/MP4 ficam em `Desktop\murilho`, fora do projeto. Não altere nem apague.
+- `src/`: **onde se edita o site.**
+  - `dados.json`: contatos, lista de famosos, fotos escolhidas (arquivo, nome, texto alternativo, ponto de foco do recorte) e `site_url`.
+  - `index.html`: modelo da página, com marcadores `{{...}}` que o build preenche.
+  - `estilo.css` (o plano visual está no comentário do topo), `script.js` (formulário do WhatsApp, botão flutuante do WhatsApp, galeria e visor de fotos).
+  - `fontes/`: Sofia Sans e Sofia Sans Extra Condensed (woff2, licença OFL) e TTFs usados para gerar a imagem de compartilhamento.
+- `tools/build.py`: gera tudo a partir de `src/` e `assets/images/`.
+- `site/`: **gerado pelo build, não edite à mão.** É a pasta que vai para a hospedagem. O build esvazia os arquivos dela a cada execução (protegido pelo arquivo `.gerado-pelo-build`).
+- `previa/index.html`: gerado pelo build. É a versão do `index.html` usada na prévia do claude.ai: lá os arquivos de fonte não são publicados, então as fontes vêm do Google Fonts.
+- `.agents/product-marketing.md`: ficha do negócio para as skills de marketing (v1).
+
+### GitHub (repositório público)
+
+- Repositório: `https://github.com/RafaDev01/seguranca-murillo` (público), branch `main`.
+- Commits com o nome `RafaDev01` e o e-mail noreply do GitHub, configurados só neste repositório. Não use o e-mail pessoal do usuário.
+- O `.gitignore` bloqueia `.claude/`, `previa/` e `assets/curriculo.txt` (tem o Instagram pessoal).
+- As fotos de `assets/images/` também ficam bloqueadas por padrão: só sobem as listadas com `!`. Ao usar uma foto nova no site, acrescente a linha dela. O build avisa se esquecer.
+- Nunca libere documentos pessoais nem fotos que o site não usa.
+- `site/` sobe junto (é o site pronto). O arquivo `site/.gerado-pelo-build` também precisa subir, porque o build usa ele para saber que pode limpar a pasta.
+
+### Como gerar o site
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" tools\build.py
+```
+
+O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:5 e 8:5, versões grandes para o visor), `index.html` com dados estruturados JSON-LD (Person + ProfessionalService; WebSite só com `site_url`), `og.jpg` (imagem de compartilhamento 1200x630), ícones, `robots.txt`, `llms.txt` e, quando houver `site_url`, `sitemap.xml`, canonical e URLs absolutas.
+
+### Como atualizar a prévia no claude.ai
+
+1. Rode o build.
+2. `publish_files` no slug acima, com `mode: "replace"` (remove imagens antigas que saíram do site), `index.html` vindo de `previa/index.html` e os demais arquivos de `site/` (css, js, img, ícones, og.jpg, robots.txt, llms.txt). **Não envie `site/fontes/`**: são binários que não dá para revisar antes de publicar.
+3. Na prévia, o `<title>` vira o título do artefato ("Site do Murillo"). O site real mantém o título de SEO.
+
+## Decisões de design (frontend-design)
+
+- **Ideia:** a noite de um evento de alto padrão vista por quem faz a segurança. A faixa bordô é a área VIP atrás da corda de veludo, onde ficam os nomes dos artistas.
+- **Cores:** grafite do terno `#171b1e` (fundo, tirado da foto de estúdio para ela se fundir à página), branco da camisa `#f3f2ee` (texto e botões), bordô do veludo `#6a1324` (área VIP), névoa `#a9b0b4` (texto de apoio). Foi evitado de propósito o clichê preto e dourado.
+- **Fontes:** Sofia Sans Extra Condensed 800 (nome, títulos, letreiro) e Sofia Sans (texto), hospedadas no próprio site.
+- **Fotos:**
+  - foto principal: retrato de estúdio (`12.webp`);
+  - "sobre": ajeitando o paletó (`33.webp`);
+  - fim da página: de costas na janela (`IMG_3413.webp`);
+  - elenco de artistas: 6 fotos;
+  - galeria: 17 fotos (12 visíveis no celular e um botão "Ver todas"). O grid fecha sem buracos com 2 e 4 colunas. Para manter isso, o número de fotos em pé mais 2 vezes o de fotos largas tem que dar par.
+- **Fotos deixadas de fora:** a `WhatsApp Image 2026-11-30 at 23.50.06.webp` é um **documento pessoal** e nunca deve ir para o site nem para o GitHub. `28.webp` e `29.webp` mostram uniforme e marca de outra empresa (ONET). As demais ficaram de fora por serem repetidas ou casuais.
+- **Ordem da página:** abertura → sobre/como trabalho → serviços → artistas (bordô) → galeria → perguntas → orçamento (formulário que monta a mensagem do WhatsApp) → rodapé. Depois da seção de artistas há um convite ("Quer esse cuidado no seu evento?") com botão do WhatsApp.
+- **Botão flutuante do WhatsApp** (pedido do usuário), redondo, no canto inferior direito, no celular e no computador:
+  - aparece só depois que o botão da abertura sai da tela e some na área do formulário;
+  - usa verde `#1a9e4c`, um pouco mais escuro que o oficial, para o ícone branco ter contraste de 3,5:1;
+  - os outros botões continuam brancos, como o resto do visual.
+
+## Pendências
+
+- Vídeos com alguns famosos (o usuário vai mandar; ver "Pessoas famosas atendidas").
+- Confirmar a grafia exibida de "Jotape", "Papi Coisa Linda" e "Big Mike".
+- Confirmar se "Afonso" é o sobrenome.
+- Hospedagem e domínio: pergunte ao usuário antes de decidir. Com o domínio, preencha `site_url` e rode o build (gera canonical, sitemap e a imagem de compartilhamento com URL absoluta, que o WhatsApp exige).
+- Opcional: curso de vigilante/CNV, anos de experiência e depoimentos reais, se ele tiver. Entram só com confirmação.
+- Depois de publicado: perfil no Google (Google Meu Negócio, como "atende na região", sem endereço) e Search Console/Bing Webmaster.
+
+## Skills do projeto (`.claude/skills/`)
+
+Todas foram baixadas com git (o PC não tem Node.js, então `npx`/`npm` não rodam) e revisadas antes de instalar. Para instalar outras, siga o mesmo caminho: clonar no scratchpad, ler, copiar só o necessário e confirmar com o usuário.
+
+**Design**
+- `frontend-design` (oficial, de `anthropics/skills`): define a direção visual.
+- `ui-ux-pro-max` (de terceiros, `nextlevelbuilder/ui-ux-pro-max-skill`; só a skill principal): checklist de UX, acessibilidade, desempenho e estrutura. Para rodar os scripts, use o Python pelo caminho completo e `PYTHONIOENCODING=utf-8`. As buscas funcionam com termos em inglês. A busca de "design system" para este projeto sugeriu paletas fora do tema (roxo/laranja, azul corporativo), que foram descartadas.
+
+**Marketing** (de terceiros, `coreyhaines31/marketingskills`; 8 das 52 skills, sem as pastas `evals`)
+- `product-marketing` (ficha em `.agents/product-marketing.md`; se discordar do currículo, vale o currículo), `copywriting`, `copy-editing`, `cro`, `marketing-psychology`, `schema`, `seo-audit` (inclui SEO local) e `ai-seo`.
+- Não recomende as ferramentas pagas que essas skills citam (algumas são do próprio autor) sem o usuário pedir.
+
+**Quando as skills discordarem**
+- Visual: vale a `frontend-design` (inclui recusar paletas padrão da `ui-ux-pro-max` e rótulos acima dos títulos sugeridos pela `copywriting`).
+- Texto: vale a `copywriting`, sempre em português do Brasil e sem inventar nada além do currículo. Onde faltar prova, pergunte.
+
+## Ambiente
+
+- Windows 11, com PowerShell como shell principal.
+- Python 3.13 em `%LOCALAPPDATA%\Programs\Python\Python313\python.exe`, com Pillow e pillow-heif instalados. O comando `python` no PATH abre o atalho da Microsoft Store, então use o caminho completo.
+- A pasta está no OneDrive (`OneDrive\Desktop\Murilo`) e é sincronizada. Logo depois de criadas, as pastas podem ficar presas por um instante. Por isso o build não apaga pastas, só arquivos.
+- Para conferir o visual, dá para tirar capturas com o Edge sem janela (`msedge --headless=new --screenshot`). Cuidados:
+  - Ele não aceita largura menor que 492px: para simular celular, ponha a página num `<iframe>` de 390px.
+  - Use `--force-prefers-reduced-motion` e `--virtual-time-budget` alto, senão a animação de entrada e as fotos com carregamento sob demanda saem incompletas.
+  - Sirva `site/` com `python -m http.server` em 127.0.0.1.
+- Editor: VS Code.
+
+## Como trabalhar
+
+- Responda sempre em português.
+- O usuário às vezes acompanha pelo celular: mensagens curtas e diretas, sem depender de ele ver a tela do PC.
+- Desde 2026-12-10 a vírgula do teclado dele não funciona: ele digita ";" no lugar de ",". Leia ";" nas mensagens dele como vírgula.
+- Confirme antes de apagar arquivos ou instalar programas.

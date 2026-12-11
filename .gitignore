@@ -1,0 +1,46 @@
+# Repositório público: cuidado com o que sobe.
+
+# Ferramentas locais e a prévia do claude.ai
+.claude/
+previa/
+
+# Currículo original: tem o Instagram pessoal, que o cliente não quer ligado ao site
+assets/curriculo.txt
+
+# Fotos: bloqueadas por padrão. Só sobem as que o site usa (lista abaixo).
+# Para usar uma foto nova no site, acrescente uma linha "!assets/images/<arquivo>".
+# Nunca libere documentos pessoais.
+assets/images/*
+!assets/images/12.webp
+!assets/images/33.webp
+!assets/images/IMG_3413.webp
+!assets/images/17_Jogador_de_futebol_Yuri_Alberto.webp
+!assets/images/10_Empresario_e_influenciador_digital_Pablo_Marçal.webp
+!assets/images/20_Empresario_e_palestrante_motivacional _Geraldo_Rufino.webp
+!assets/images/2_Integrante_da_caze_tv_PAPI_COISA_LINDA.webp
+!assets/images/1_Rapper_JOTAPE.webp
+!assets/images/27_Rapper_Big_mike.webp
+!assets/images/32.webp
+!assets/images/16.webp
+!assets/images/9.webp
+!assets/images/11.webp
+!assets/images/WhatsApp Image 2026-11-27 at 00.33.325.webp
+!assets/images/3.webp
+!assets/images/34.webp
+!assets/images/25.webp
+!assets/images/18_Empresario_e_palestrante_motivacional _Geraldo_Rufino.webp
+!assets/images/30.webp
+!assets/images/WhatsApp Image 2026-11-27 at 00.33.377.webp
+!assets/images/35.webp
+!assets/images/4.webp
+!assets/images/19_Empresario_e_palestrante_motivacional _Geraldo_Rufino.webp
+!assets/images/WhatsApp Image 2026-11-27 at 00.33.34.webp
+!assets/images/31.webp
+!assets/images/26.webp
+
+# Sistema
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store

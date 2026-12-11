@@ -1,0 +1,67 @@
+{
+  "_leia": "Dados do site num lugar só. Depois de mudar, rode tools/build.py para gerar a pasta site/. Fotos vêm de assets/images (não são alteradas lá).",
+
+  "site_url": "",
+  "_site_url": "Endereço final do site, com https e barra no fim (ex.: https://www.exemplo.com.br/). Enquanto estiver vazio, o build não gera canonical, sitemap nem URLs absolutas.",
+
+  "nome": "Murillo",
+  "funcao": "Segurança pessoal, de artistas e de eventos",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "whatsapp": "5511945119373",
+  "telefone_exibicao": "(11) 94511-9373",
+  "email": "murillo5225@hotmail.com.br",
+  "mensagem_padrao": "Olá, Murillo. Vi seu site e quero pedir um orçamento de segurança.",
+
+  "_famosos": "Nomes autorizados pelo Murillo, na ordem em que aparecem. Cada um pode ter foto (arquivo em assets/images, foco = ponto do recorte de 0 a 1, zoom = quanto aproximar). Sem 'arquivo', o nome aparece só em texto. Lista vazia = mostra espaços de prévia.",
+  "famosos": [
+    {"nome": "Yuri Alberto", "descricao": "Jogador de futebol", "arquivo": "17_Jogador_de_futebol_Yuri_Alberto.webp", "foco": [0.5, 0.4], "zoom": 1, "alt": "Murillo, de credencial, abraçado ao jogador de futebol Yuri Alberto"},
+    {"nome": "Pablo Marçal", "descricao": "Empresário e influenciador digital", "arquivo": "10_Empresario_e_influenciador_digital_Pablo_Marçal.webp", "foco": [0.5, 0.42], "zoom": 1.35, "alt": "Murillo ao lado do empresário Pablo Marçal em um evento de gala"},
+    {"nome": "Geraldo Rufino", "descricao": "Empresário e palestrante motivacional", "arquivo": "20_Empresario_e_palestrante_motivacional _Geraldo_Rufino.webp", "foco": [0.5, 0.4], "zoom": 1, "alt": "Murillo e o empresário Geraldo Rufino batendo os punhos e sorrindo diante de um painel verde"},
+    {"nome": "Papi Coisa Linda", "descricao": "Integrante da CazéTV", "arquivo": "2_Integrante_da_caze_tv_PAPI_COISA_LINDA.webp", "foco": [0.52, 0.3], "zoom": 1.15, "alt": "Murillo ao lado de Papi Coisa Linda, da CazéTV, ao ar livre"},
+    {"nome": "Jotape", "descricao": "Rapper", "arquivo": "1_Rapper_JOTAPE.webp", "foco": [0.5, 0.3], "zoom": 1.3, "alt": "Murillo de terno ao lado do rapper Jotape"},
+    {"nome": "Big Mike", "descricao": "Rapper", "arquivo": "27_Rapper_Big_mike.webp", "foco": [0.5, 0.3], "zoom": 1.2, "alt": "Murillo de terno ao lado do rapper Big Mike"}
+  ],
+  "vagas_previa": 6,
+
+  "hero": {
+    "arquivo": "12.webp",
+    "nome": "murillo-seguranca-retrato-estudio",
+    "alt": "Murillo de terno preto, camisa branca e ponto no ouvido, em retrato de estúdio",
+    "larguras": [640, 960, 1365]
+  },
+  "sobre": {
+    "arquivo": "33.webp",
+    "nome": "murillo-seguranca-ajustando-paleto",
+    "alt": "Murillo ajeitando o paletó, de terno preto e ponto no ouvido",
+    "larguras": [480, 800, 1200]
+  },
+  "fim": {
+    "arquivo": "IMG_3413.webp",
+    "nome": "murillo-seguranca-janela-entardecer",
+    "alt": "Murillo de terno, de costas, olhando a cidade pela janela ao entardecer",
+    "larguras": [640, 1000, 1500]
+  },
+
+  "_galeria": "As fotos dos famosos ficam na seção de artistas e não se repetem aqui. Para o grid fechar sem buracos, mantenha as fotos em pé + 2 x as largas (largo: true) em número par.",
+  "galeria_visiveis_no_celular": 12,
+  "galeria": [
+    {"arquivo": "32.webp", "nome": "murillo-seguranca-sorrindo-salao", "alt": "Murillo de terno preto e ponto no ouvido, sorrindo, em um salão de eventos", "foco": [0.5, 0.3]},
+    {"arquivo": "16.webp", "nome": "murillo-seguranca-milenio-camarote", "alt": "Murillo de terno diante da parede de paetês rosa do Milênio Camarote", "foco": [0.5, 0.5]},
+    {"arquivo": "9.webp", "nome": "murillo-seguranca-telao-evento", "alt": "Murillo de terno em frente a um telão com a frase “Obrigado por fazer parte deste sonho”", "foco": [0.55, 0.5], "largo": true},
+    {"arquivo": "11.webp", "nome": "murillo-seguranca-retrato-credencial", "alt": "Murillo sentado em retrato de estúdio, de terno, credencial e ponto no ouvido", "foco": [0.5, 0.35]},
+    {"arquivo": "WhatsApp Image 2026-11-27 at 00.33.325.webp", "nome": "murillo-seguranca-valor-med", "alt": "Murillo de braços cruzados diante do painel do evento Valor Med", "foco": [0.5, 0.3]},
+    {"arquivo": "3.webp", "nome": "murillo-seguranca-imersao-advocacia", "alt": "Murillo de terno cinza, de perfil, diante do painel do evento Imersão Advocacia de Impacto", "foco": [0.55, 0.35]},
+    {"arquivo": "34.webp", "nome": "murillo-seguranca-luz-azul", "alt": "Murillo de perfil, de terno e ponto no ouvido, sob luz azul", "foco": [0.5, 0.35]},
+    {"arquivo": "25.webp", "nome": "murillo-seguranca-rm-summit", "alt": "Murillo de terno diante do painel do RM Summit São Paulo", "foco": [0.4, 0.5], "largo": true},
+    {"arquivo": "18_Empresario_e_palestrante_motivacional _Geraldo_Rufino.webp", "nome": "murillo-com-geraldo-rufino-abraco", "alt": "Murillo abraça o empresário Geraldo Rufino diante de um painel com letreiro em neon", "foco": [0.5, 0.4]},
+    {"arquivo": "30.webp", "nome": "murillo-seguranca-carro-antigo", "alt": "Murillo de terno ao lado de um carro antigo vermelho, à noite", "foco": [0.62, 0.5]},
+    {"arquivo": "WhatsApp Image 2026-11-27 at 00.33.377.webp", "nome": "murillo-seguranca-estadio", "alt": "Murillo de terno e credencial na arquibancada de um estádio de futebol", "foco": [0.5, 0.45]},
+    {"arquivo": "35.webp", "nome": "murillo-seguranca-painel-evento", "alt": "Murillo de terno e credencial diante de um painel de evento", "foco": [0.5, 0.45]},
+    {"arquivo": "4.webp", "nome": "equipe-seguranca-evento", "alt": "Equipe de seguranças de terno, lado a lado, em um evento", "foco": [0.5, 0.5], "largo": true},
+    {"arquivo": "19_Empresario_e_palestrante_motivacional _Geraldo_Rufino.webp", "nome": "murillo-com-geraldo-rufino-cumprimento", "alt": "Murillo e o empresário Geraldo Rufino se cumprimentam, rindo, diante de um painel verde", "foco": [0.5, 0.4]},
+    {"arquivo": "WhatsApp Image 2026-11-27 at 00.33.34.webp", "nome": "murillo-seguranca-corredor-azul", "alt": "Murillo sorrindo e apontando para a câmera em um corredor com luz azul", "foco": [0.5, 0.4]},
+    {"arquivo": "31.webp", "nome": "murillo-seguranca-noite", "alt": "Murillo de braços cruzados, de terno e credencial, na rua à noite", "foco": [0.5, 0.35]},
+    {"arquivo": "26.webp", "nome": "murillo-seguranca-jovem-cacheado", "alt": "Murillo de terno ao lado de um jovem de cabelo cacheado e camisa listrada", "foco": [0.5, 0.4]}
+  ]
+}
