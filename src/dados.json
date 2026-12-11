@@ -1,7 +1,7 @@
 {
   "_leia": "Dados do site num lugar só. Depois de mudar, rode tools/build.py para gerar a pasta site/. Fotos vêm de assets/images (não são alteradas lá).",
 
-  "site_url": "https://rafadev01.github.io/seguranca-murillo/",
+  "site_url": "https://murillo-seguranca.oseuprofissional.com.br/",
   "_site_url": "Endereço final do site, com https e barra no fim (ex.: https://www.exemplo.com.br/). Enquanto estiver vazio, o build não gera canonical, sitemap nem URLs absolutas.",
 
   "nome": "Murillo",

@@ -1,3 +1,11 @@
+# Copia a pasta site/ para a branch hostinger a cada envio para a branch main.
+#
+# A Hostinger publica essa branch sozinha em murillo-seguranca.oseuprofissional.com.br
+# (implantação automática pelo Git, ligada pela conexão do GitHub no hPanel). A branch
+# existe porque o deploy pelo Git da Hostinger publica a raiz do repositório, e aqui o
+# site pronto fica em site/. Não precisa de conta FTP nem de segredos.
+#
+# Não edite a branch hostinger à mão: ela é refeita a partir de site/ a cada envio.
 name: Publicar site na Hostinger
 
 on:
@@ -6,45 +14,47 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    environment: "Murilo Segurança"
     steps:
       - name: Baixar o repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Verificar configuração
-        id: conferir
-        env:
-          SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
-          PASTA: ${{ vars.HOSTINGER_PASTA }}
+      - name: Conferir o endereço do site
         run: |
-          if [ -z "$SERVIDOR" ]; then
-            echo "Servidor FTP não configurado."
-            echo "ativo=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ -z "$PASTA" ]; then
-            echo "Variável HOSTINGER_PASTA não configurada."
+          if grep -q 'rel="canonical" href="https://[^"]*github\.io' site/index.html; then
+            echo "::error::O site ainda aponta para o GitHub Pages. Troque site_url em src/dados.json pelo domínio da Hostinger, rode tools/build.py e envie de novo."
             exit 1
           fi
-          echo "ativo=true" >> "$GITHUB_OUTPUT"
 
-      - name: Enviar a pasta do site por FTP
-        if: steps.conferir.outputs.ativo == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
-        with:
-          server: ${{ secrets.FTP_SERVIDOR }}
-          username: ${{ secrets.FTP_USUARIO }}
-          password: ${{ secrets.FTP_SENHA }}
-          port: ${{ vars.HOSTINGER_PORTA || 21 }}
-          protocol: ${{ vars.HOSTINGER_PROTOCOLO || 'ftps' }}
-          security: ${{ vars.HOSTINGER_SEGURANCA || 'loose' }}
-          local-dir: ./site/
-          server-dir: ${{ vars.HOSTINGER_PASTA }}
-          exclude: |
-            **/.git*
-            **/.gerado-pelo-build
+      - name: Copiar site/ para a branch hostinger
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PUB="$RUNNER_TEMP/hostinger"
+          if git ls-remote --exit-code --heads origin hostinger > /dev/null; then
+            git fetch --depth=1 origin hostinger
+            git worktree add -B hostinger "$PUB" FETCH_HEAD
+          else
+            git worktree add --detach "$PUB"
+            git -C "$PUB" checkout --orphan hostinger
+          fi
+          cd "$PUB"
+          git rm -rqf --ignore-unmatch .
+          cp -a "$GITHUB_WORKSPACE/site/." .
+          rm -f .gerado-pelo-build
+          git add -A
+          if git diff --cached --quiet; then
+            echo "A pasta site/ não mudou. Nada a publicar."
+            exit 0
+          fi
+          git commit -q -m "Site gerado a partir de ${GITHUB_SHA::7}"
+          git push origin HEAD:refs/heads/hostinger

@@ -1,6 +1,9 @@
 # Gerado por tools/build.py para a Hostinger (Apache/LiteSpeed). Não edite em site/.
 # O HTTPS obrigatório fica no painel da Hostinger (Segurança > SSL > Forçar HTTPS).
 Options -Indexes
+
+# A Hostinger publica a branch hostinger com git clone, que deixa a pasta .git na pasta do site.
+RedirectMatch 404 /\.git
 DirectoryIndex index.html
 
 <IfModule mod_mime.c>
@@ -35,4 +38,11 @@ DirectoryIndex index.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Endereço oficial (site_url): quem chegar por outro, como dominio-principal/pasta/, vai para ele com 301.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} !^murillo\-seguranca\.oseuprofissional\.com\.br(:[0-9]+)?$ [NC]
+  RewriteRule ^(.*)$ https://murillo-seguranca.oseuprofissional.com.br/$1 [R=301,L]
 </IfModule>

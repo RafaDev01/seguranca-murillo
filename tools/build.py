@@ -59,6 +59,9 @@ def versao(caminho):
 HTACCESS = """# Gerado por tools/build.py para a Hostinger (Apache/LiteSpeed). Não edite em site/.
 # O HTTPS obrigatório fica no painel da Hostinger (Segurança > SSL > Forçar HTTPS).
 Options -Indexes
+
+# A Hostinger publica a branch hostinger com git clone, que deixa a pasta .git na pasta do site.
+RedirectMatch 404 /\\.git
 DirectoryIndex index.html
 
 <IfModule mod_mime.c>

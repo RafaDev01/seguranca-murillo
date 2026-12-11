@@ -2,11 +2,10 @@
 
 Landing page que apresenta o trabalho do **Murillo** (com dois L) como **segurança pessoal, segurança de artistas e segurança de eventos de alto padrão**. O objetivo da página é passar confiança e gerar pedidos de orçamento pelo WhatsApp. A pasta se chama `Murilo` por engano, mas o nome certo dele, em todo o site, é **Murillo**.
 
-**Situação (2026-12-11):** o site está pronto em `site/`, já com os 6 famosos e 3 vídeos. Fica em dois lugares:
-- no GitHub Pages, em `https://rafadev01.github.io/seguranca-murillo/`, publicado automaticamente a cada envio para a `main`;
+**Situação (2026-12-11):** o site está pronto em `site/`, já com os 6 famosos e 3 vídeos, e o conteúdo está todo confirmado. Fica em três lugares:
+- **endereço oficial:** `https://murillo-seguranca.oseuprofissional.com.br/`, na Hostinger, publicado automaticamente a cada envio para a `main` (ver "Hostinger");
+- no GitHub Pages, em `https://rafadev01.github.io/seguranca-murillo/`, também a cada envio, como cópia;
 - numa prévia privada no claude.ai ("Site do Murillo", slug `f0695ee6-95de-4d19-81ab-ff8c3f203ff9`).
-
-O conteúdo está todo confirmado. Falta ligar o endereço final, `murillo-seguranca.oseuprofissional.com.br`, na Hostinger (ver "Pendências").
 
 ## Conteúdo (fonte: `assets/curriculo.txt`)
 
@@ -107,57 +106,39 @@ O texto da página sai do `assets/curriculo.txt`. Ele é a fonte da verdade: nã
 - O GitHub precisa estar com Settings > Pages > Source = "GitHub Actions". O usuário fez essa configuração em 2026-12-10.
 - **Não use "Deploy from a branch":** nesse modo o GitHub publica a raiz do repositório (aparece o README no lugar do site) por cima do workflow. Isso já aconteceu uma vez.
 - Para saber se o site certo está no ar, abra o endereço e confira o título: tem que ser "Segurança Murillo | Segurança pessoal e de eventos em SP".
-- Endereço: `https://rafadev01.github.io/seguranca-murillo/`, que está em `site_url` no `src/dados.json`. Por isso o build gera canonical, `og:url`, a imagem de compartilhamento com endereço completo e o sitemap.
-- Se um dia houver domínio próprio:
-  1. troque `site_url` e rode o build;
-  2. crie `site/CNAME` com o domínio (pelo build, para não ser apagado);
-  3. configure o domínio em Settings > Pages.
+- Endereço: `https://rafadev01.github.io/seguranca-murillo/`. Desde 2026-12-11 o `site_url` é o endereço da Hostinger, então a cópia do github.io tem canonical, `og:url` e imagem de compartilhamento apontando para o subdomínio. Isso não atrapalha o Google.
 - Para conferir a publicação sem login: `https://api.github.com/repos/RafaDev01/seguranca-murillo/actions/runs`.
-- O GitHub Pages é uma **prévia pública** até o site ir para a Hostinger (decisão do usuário).
+- O endereço oficial é o da Hostinger. O GitHub Pages ficou como cópia: o usuário pode desligar ou manter.
 
-### Hostinger (destino final)
+### Hostinger (endereço oficial)
 
-O site vai para o servidor do usuário na Hostinger, com publicação automática pelo GitHub (decisão do usuário).
+O site fica no servidor do usuário na Hostinger, com publicação automática pelo GitHub (decisão do usuário).
 
-**Endereço final (decisão do usuário, 2026-12-11): `https://murillo-seguranca.oseuprofissional.com.br/`**
+**Endereço oficial (decisão do usuário, 2026-12-11): `https://murillo-seguranca.oseuprofissional.com.br/`**, que é o `site_url` do `src/dados.json`.
 - O nome começa pelo profissional (`murillo-seguranca`), ao contrário do repositório e do github.io, que continuam `seguranca-murillo`. A primeira escolha era `seguranca-murillo.oseuprofissional.com.br`, trocada pelo usuário no mesmo dia. Não "corrija" um pelo outro.
 - É um subdomínio do domínio do usuário, `oseuprofissional.com.br`, que vai ter vários profissionais. O Murillo é um deles.
 - Com subdomínio, o Google mostra nos resultados o nome "Segurança Murillo" e o ícone dele. O `robots.txt` e o sitemap do build valem como estão.
 - O domínio usa o DNS da Hostinger (`dns-parking.com`). Ao criar o subdomínio no hPanel, o registro de DNS é criado sozinho.
-- Em 2026-12-11 o subdomínio ainda não existia. Por isso `site_url` continua no github.io: trocar antes quebraria a imagem de compartilhamento dos links do github.io.
-- **Ordem para ligar:**
-  1. o usuário cria o subdomínio e uma conta FTP só da pasta dele, ativa o SSL e cadastra os segredos e a `HOSTINGER_PASTA` no GitHub;
-  2. troca-se `site_url` pelo endereço final;
-  3. roda-se o build;
-  4. faz-se o commit e o envio. O workflow publica na Hostinger, e é preciso conferir o endereço.
+- A pasta do subdomínio é `public_html/murillo-seguranca/`, dentro da pasta do domínio principal. O domínio principal é o app Next.js do projeto `profissionais`, que a Hostinger publica a partir do GitHub.
+- O SSL do subdomínio já vem ativo, e o HTTP já redireciona para HTTPS.
+- **Como publica** (ligado em 2026-12-11):
+  1. o envio para a `main` roda `.github/workflows/hostinger.yml`, que copia `site/` (sem `.gerado-pelo-build`) para a branch `hostinger`, com um commit por publicação;
+  2. a Hostinger tem a implantação automática pelo Git ligada para o subdomínio, na branch `hostinger`, pela conexão do GitHub que o usuário já usa no `profissionais`. Ela publica a branch sozinha a cada envio, sem botão de reimplantar.
+- A branch existe porque o deploy pelo Git da Hostinger publica a raiz do repositório e não aceita subpasta. Aqui o site pronto fica em `site/`.
+- Não edite a branch `hostinger` à mão e nunca faça force push nela. A Hostinger atualiza com `git pull`, então o histórico precisa ser linear.
+- Não precisa de conta FTP nem de segredos no GitHub. O primeiro plano era por FTP, e foi trocado por este no mesmo dia.
+- **Trava:** o workflow falha de propósito se o canonical do `site/index.html` apontar para `github.io`.
+- A Hostinger publica com `git clone`, que deixa a pasta `.git` na pasta do site. O `.htaccess` responde 404 para `/.git`.
 - O build põe no `.htaccess` um redirecionamento 301 para o endereço oficial. Ele vale só quando `site_url` é um domínio próprio. A Hostinger costuma pôr a pasta do subdomínio dentro da pasta do domínio principal, e sem o 301 o site também abriria em `oseuprofissional.com.br/murillo-seguranca/`.
 - Depois de no ar:
   - criar uma propriedade "Domínio" para `oseuprofissional.com.br` no Search Console, com verificação por TXT no DNS do hPanel. Ela cobre todos os profissionais;
   - enviar o sitemap do subdomínio;
   - criar o Perfil de Empresa do Murillo apontando para o subdomínio.
 
-- `.github/workflows/hostinger.yml` envia a pasta `site/` por FTP a cada envio para a `main`. Usa a ação `SamKirkland/FTP-Deploy-Action`, fixada pelo commit da v4.4.0 porque recebe a senha.
-- **Fica inativo** até o usuário cadastrar no GitHub (Settings > Secrets and variables > Actions) os segredos `FTP_SERVIDOR`, `FTP_USUARIO` e `FTP_SENHA`. Nunca peça nem guarde a senha: é ele quem cadastra.
-- **`HOSTINGER_PASTA` é obrigatória** e não tem padrão.
-  - O envio falha se ela faltar, se não terminar com `/` ou se for a raiz de um domínio (qualquer caminho terminado em `public_html/`). A raiz poria a página do Murillo no lugar da página inicial do domínio.
-  - Com uma conta FTP só da pasta do subdomínio, use `./`.
-  - Com a conta FTP principal, use o caminho da pasta, por exemplo `public_html/murillo-seguranca/` ou `domains/oseuprofissional.com.br/public_html/murillo-seguranca/`.
-- Variáveis opcionais, com os padrões:
-
-| Variável | Padrão | Observação |
-|---|---|---|
-| `HOSTINGER_PORTA` | `21` | |
-| `HOSTINGER_PROTOCOLO` | `ftps` | |
-| `HOSTINGER_SEGURANCA` | `loose` | |
-
-- **Trava:** o envio falha de propósito se o canonical do `site/index.html` ainda apontar para `github.io`. Antes de ligar a Hostinger:
-  1. troque `site_url` pelo domínio;
-  2. rode o build;
-  3. envie.
 - O build gera `site/.htaccess`, com cache, compressão, cabeçalhos de segurança e, quando há domínio próprio, o 301 para o endereço oficial. Ele não sobe para o GitHub Pages, que ignora arquivos ocultos.
 - O HTTPS obrigatório fica no painel da Hostinger (Forçar HTTPS), não no `.htaccess`.
 - `estilo.css` e `script.js` levam `?v=<impressão do conteúdo>` no `index.html`. Por isso o cache pode ser longo e as mudanças aparecem na hora.
-- Depois que a Hostinger estiver no ar, o usuário pode desligar o GitHub Pages ou mantê-lo. A cópia no github.io aponta o canonical para o domínio, então não atrapalha o Google.
+- Para saber se o site certo está no ar, abra o endereço e confira o título: "Segurança Murillo | Segurança pessoal e de eventos em SP".
 
 ### Como gerar o site
 
@@ -200,8 +181,7 @@ O build gera: imagens redimensionadas e recortadas em `site/img/` (miniaturas 4:
 
 ## Pendências
 
-- **Ligar a Hostinger em `murillo-seguranca.oseuprofissional.com.br`** (ver "Hostinger", em "Ordem para ligar"). Em 2026-12-11 ficou esperando o usuário criar o subdomínio, a conta FTP e os segredos.
-- Depois de publicado:
+- Agora que está publicado na Hostinger:
   - Search Console (propriedade "Domínio") e Bing Webmaster;
   - perfil no Google (Perfil de Empresa, como "atende na região", sem endereço), apontando para o subdomínio.
 - Opcional: curso de vigilante/CNV, anos de experiência e depoimentos reais, se ele tiver. Entram só com confirmação.
